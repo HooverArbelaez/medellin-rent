@@ -21,6 +21,8 @@ jobs:
     if: github.repository == 'HooverArbelaez/medellin-rent' && github.ref_name == github.event.repository.default_branch && (github.event_name != 'schedule' || vars.DAILY_ENABLED != 'false')
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      PYTHONUNBUFFERED: "1"
     steps:
       - uses: actions/checkout@v4
         with:

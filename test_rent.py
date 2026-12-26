@@ -107,7 +107,7 @@ class Rent(TestCase):
                 Path("day.txt").unlink()
                 run.main()
                 self.assertFalse(Path("day.txt").exists())
-                self.assertEqual(fetch.call_count, 2)
+                self.assertEqual(fetch.call_count, len(run.sources))
         finally:
             os.chdir(cwd)
 
@@ -152,3 +152,38 @@ class Rent(TestCase):
             self.assertEqual(str(msg["To"]), "recipient@example.org")
         finally:
             os.chdir(cwd)
+
+    def test_other_catalogs(self):
+        from sources import catalog
+
+        for heading, details in [
+            (
+                "Apartamento disponible para el arriendo Codigo: 9",
+                "Medellín, Laureles $2,100,000 Área 55m 2 Habitaciones 2 Baños 1 Garajes 1",
+            ),
+            (
+                "Apartamento en Arriendo",
+                "Medellín, Laureles $2,100,000 Código 9 Destinación Arriendo Tipo Apartamento Estrato 3 Area 55 m 2 Alcobas 2 Baños 1",
+            ),
+        ]:
+            html = (
+                f"<title>Arriendo</title><h1>{heading}</h1>{details} Datos de contacto"
+            )
+            r = catalog.parse(html, "9", "test", "https://example.org")
+            self.assertEqual(
+                (r["neighborhood"], r["area"], r["rent"], r["bedrooms"]),
+                ("Laureles", 55, 2100000, 2),
+            )
+            self.assertIsNone(
+                catalog.parse(
+                    html.replace("Medellín", "Envigado"),
+                    "9",
+                    "test",
+                    "https://example.org",
+                )
+            )
+
+    def test_agencies(self):
+        self.assertEqual(len(run.sources), len({s.host for s in run.sources}))
+        self.assertEqual(len(run.sources), len({s.name for s in run.sources}))
+        self.assertTrue(all(s.host.startswith("https://") for s in run.sources))

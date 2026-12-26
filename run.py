@@ -6,7 +6,45 @@ from zoneinfo import ZoneInfo
 import sys, os
 from concurrent.futures import ThreadPoolExecutor
 
-sources = [construcasas, santillana]
+from sources import (
+    integridad,
+    bienes_asociados,
+    casa_baluarte,
+    futurama,
+    gi652,
+    habitat,
+    jimenez,
+    la99,
+    los_dukes,
+    metropolis,
+    nuevo_milenio,
+    oportunidad,
+    ramirez_h,
+    rogelio_acosta,
+    trianon,
+    tu_vivienda,
+)
+
+sources = [
+    construcasas,
+    santillana,
+    integridad,
+    bienes_asociados,
+    casa_baluarte,
+    futurama,
+    gi652,
+    habitat,
+    jimenez,
+    la99,
+    los_dukes,
+    metropolis,
+    nuevo_milenio,
+    oportunidad,
+    ramirez_h,
+    rogelio_acosta,
+    trianon,
+    tu_vivienda,
+]
 
 
 def fetch(m):
@@ -60,8 +98,35 @@ def main():
     if mode == "schedule" and state.get("reserved", "") >= day:
         print("Already reserved for this date")
         return
-    with ThreadPoolExecutor(2) as pool:
-        html, csv, ok = process(state, pool.map(fetch, sources), day)
+    with ThreadPoolExecutor(6) as pool:
+        batches = list(pool.map(fetch, sources))
+        html, csv, ok = process(state, batches, day)
+    if mode == "probe":
+        import copy
+
+        baseline = copy.deepcopy(state)
+        records = baseline.get("records", {})
+        for m, (rows, error) in zip(sources, batches):
+            if m.name in ok:
+                events, _ = update(baseline, m.name, rows, day)
+                if any(e[0] != "gone" for e in events):
+                    raise RuntimeError("Unexpected changes on replay")
+        if set(records) != set(state.get("records", {})):
+            raise RuntimeError("Replay created new IDs")
+        active = [
+            r
+            for r in state.get("records", {}).values()
+            if r["source"] in ok and not r["miss"]
+        ]
+        print(
+            "Fresh matches",
+            len(active),
+            "duplicate flags",
+            sum(bool(r.get("duplicate")) for r in active),
+            "review flags",
+            sum(bool(r["flag"]) for r in active),
+        )
+        print("Replay passed. No repeated IDs or price changes.")
     Path("report.html").write_text(html)
     Path("active.csv").write_text(csv, encoding="utf-8-sig")
     if mode in ("manual", "schedule"):

@@ -6,6 +6,7 @@ from functools import lru_cache
 class Client:
     def __init__(self, host):
         self.host = host
+        self.session = requests.Session()
         self.start = 0
         self.agent = "MedellinRentMonitor"
         self.rules = Protego.parse(self.get("/robots.txt"))
@@ -31,12 +32,19 @@ class Client:
             )
             self.start = time.monotonic()
             try:
-                r = requests.get(
+                r = self.session.get(
                     url,
                     headers={"User-Agent": self.agent + "/1.0"},
                     allow_redirects=False,
                     timeout=25,
                 )
+                if (
+                    attempt == 0
+                    and r.status_code == 302
+                    and r.headers.get("Location") == url
+                    and "ASP.NET_SessionId" in r.cookies
+                ):
+                    continue
                 if r.status_code == 200:
                     t = r.content.decode("utf-8-sig", errors="replace")
                     if "cf-chl-" in t or "Just a moment..." in t:
