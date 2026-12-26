@@ -3,6 +3,10 @@ from protego import Protego
 from functools import lru_cache
 
 
+class UnavailableListing(Exception):
+    """A public listing now points back to the catalog home."""
+
+
 class Client:
     def __init__(self, host):
         self.host = host
@@ -45,6 +49,14 @@ class Client:
                     and "ASP.NET_SessionId" in r.cookies
                 ):
                     continue
+                if (
+                    self.host == "https://www.tuvivienda.com.co"
+                    and path.startswith("/inmueble/")
+                    and r.status_code == 302
+                    and r.headers.get("Location") == "/Paginas/"
+                ):
+                    # Do not follow the redirect. This is one missing observation.
+                    raise UnavailableListing()
                 if r.status_code == 200:
                     t = r.content.decode("utf-8-sig", errors="replace")
                     if "cf-chl-" in t or "Just a moment..." in t:

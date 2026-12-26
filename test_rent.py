@@ -187,3 +187,21 @@ class Rent(TestCase):
         self.assertEqual(len(run.sources), len({s.host for s in run.sources}))
         self.assertEqual(len(run.sources), len({s.name for s in run.sources}))
         self.assertTrue(all(s.host.startswith("https://") for s in run.sources))
+
+    def test_home_redirect(self):
+        from sources import catalog, tu_vivienda
+        from httpclient import UnavailableListing
+
+        sitemap = "/inmueble/4-apartamento-arriendo-medellin-a /inmueble/5-apartamento-arriendo-medellin-b"
+        with mock.patch.object(catalog, "Client") as c, mock.patch.object(
+            catalog, "parse", return_value=row()
+        ):
+            c.return_value.get.side_effect = [sitemap, UnavailableListing(), "valid"]
+            self.assertEqual(len(list(tu_vivienda.collect())), 1)
+            c.return_value.get.side_effect = [
+                sitemap,
+                UnavailableListing(),
+                UnavailableListing(),
+            ]
+            with self.assertRaises(RuntimeError):
+                list(tu_vivienda.collect())

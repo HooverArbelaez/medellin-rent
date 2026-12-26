@@ -1,7 +1,7 @@
 name: Medellin rents
 on:
   push:
-    paths: ['.github/workflows/rent.yml', 'manual-run.txt']
+    paths: ['.github/workflows/rent.yml', 'manual-run.txt', 'sources/**', 'httpclient.py']
   workflow_dispatch:
     inputs:
       mode:

@@ -1,6 +1,6 @@
 from bs4 import BeautifulSoup
 from core import listing, norm, number, re
-from httpclient import Client
+from httpclient import Client, UnavailableListing
 from urllib.parse import unquote
 
 
@@ -78,8 +78,16 @@ def collect(name, host):
     )
     if not ids:
         raise RuntimeError("Zero candidate URLs")
+    missing = 0
     for i in ids:
-        r = parse(c.get("/inmueble/" + i), i, name, host)
+        try:
+            page = c.get("/inmueble/" + i)
+        except UnavailableListing:
+            missing += 1
+            if missing > max(1, len(ids) // 5):
+                raise RuntimeError("Multiple catalog redirects. Scan incomplete.")
+            continue
+        r = parse(page, i, name, host)
         if r:
             yield r
 
