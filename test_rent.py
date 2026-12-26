@@ -20,6 +20,7 @@ def row(i="1", p=3000000, source="Agency"):
     )
 
 
+@mock.patch("builtins.print", new=lambda *args, **kwargs: None)
 class Rent(TestCase):
     def test_price(self):
         self.assertEqual(number("$ 4.500.000"), 4500000)
