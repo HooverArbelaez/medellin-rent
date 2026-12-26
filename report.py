@@ -43,7 +43,11 @@ def link(r):
 
 def render(state, events, status, day, ok):
     rec = state.get("records", {})
-    active = [r for r in rec.values() if r["miss"] < 3 and select(r)]
+    active = [
+        r
+        for r in rec.values()
+        if not r.get("outside_sample") and r["miss"] < 3 and select(r)
+    ]
     duplicates(active)
     clean = [
         r
@@ -108,7 +112,7 @@ def render(state, events, status, day, ok):
         + "See source coverage below. Changes use the last successful check.<br>"
     )
     add(
-        "<small>Missing furnishing information is separate. Unverified, flagged and duplicate rows are omitted from statistics. All active rows appear in the CSV.</small>"
+        "<small>The three portals contribute first-page samples only. Leaving those pages does not confirm removal. Unknown furnishing is separate. Unverified, flagged and duplicate rows are omitted from statistics. All active rows appear in the CSV.</small>"
     )
     daily = state.setdefault("daily", {})
     today = {}

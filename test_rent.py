@@ -205,3 +205,28 @@ class Rent(TestCase):
             ]
             with self.assertRaises(RuntimeError):
                 list(tu_vivienda.collect())
+
+    def test_sample_rotation(self):
+        s = {}
+        for i in ["1", "2", "2", "2", "2"]:
+            ev, _ = update(s, "Agency", [row(i)], "2026-12-26", sampled=True)
+            self.assertFalse(any(k == "gone" for k, *_ in ev))
+        self.assertTrue(s["records"]["Agency:1"]["outside_sample"])
+        html, csv = render(s, [], [], "2026-12-26", ["Agency"])
+        self.assertEqual(len(csv.splitlines()), 2)
+        ev, _ = update(s, "Agency", [row("1", 2700000)], "2026-12-27", sampled=True)
+        self.assertEqual(ev, [("change", "Agency:1", 3000000)])
+        self.assertFalse(s["records"]["Agency:1"].get("outside_sample"))
+
+    def test_portal_validation(self):
+        from sources.portal import make
+
+        def prop(path, hood="Robledo"):
+            return make(
+                "Example", "https://example.org", 123, path, hood, "55.0", 2300000, ""
+            )
+
+        self.assertEqual(prop("/apartamento/123")["area"], 55)
+        self.assertIsNone(prop("/apartamento/123", "Envigado"))
+        self.assertIsNone(prop("//external.org/123"))
+        self.assertIsNone(prop("/apartamento/123?phone=0"))

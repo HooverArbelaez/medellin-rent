@@ -64,7 +64,7 @@ def select(r):
     return True
 
 
-def update(state, source, rows, day):
+def update(state, source, rows, day, sampled=False):
     records = state.setdefault("records", {})
     counts = state.setdefault("counts", {}).setdefault(source, [])
     seen = {source + ":" + r["id"]: r for r in rows}
@@ -93,6 +93,11 @@ def update(state, source, rows, day):
         )
     for key, r in records.items():
         if r["source"] == source and key not in seen and r["miss"] < 3:
+            if sampled:
+                # The search ranking can change without availability changing.
+                # Exclude from the current sample and retain the record indefinitely.
+                r["outside_sample"] = True
+                continue
             r["miss"] += 1
             if r["miss"] == 3:
                 events.append(("gone", key, None))
@@ -107,7 +112,7 @@ def duplicates(rows):
         r["duplicate"] = ""
         exact = r.get("shared_ref") or r["url"]
         sig = tuple(
-            norm(r[k])
+            norm(int(r[k]) if isinstance(r[k], float) and r[k].is_integer() else r[k])
             for k in ("neighborhood", "area", "bedrooms", "bathrooms", "rent")
         )
         if exact in indexes:

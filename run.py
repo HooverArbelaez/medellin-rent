@@ -44,6 +44,9 @@ sources = [
     rogelio_acosta,
     trianon,
     tu_vivienda,
+    fincaraiz,
+    ciencuadras,
+    metrocuadrado,
 ]
 
 
@@ -64,12 +67,15 @@ def process(state, batches, day):
         if error:
             note = "ALERT incomplete · " + error + " · history frozen"
         else:
-            changes, note = update(state, m.name, rows, day)
+            changes, note = update(
+                state, m.name, rows, day, sampled=getattr(m, "sampled", False)
+            )
             events.extend(changes)
             if note == "OK":
                 ok.append(m.name)
+        if getattr(m, "sampled", False):
+            note += " · first public results page only"
         status.append(f"{m.name} · {len(rows)} collected · {note}")
-    status.extend(m.reason for m in (fincaraiz, metrocuadrado, ciencuadras))
     print(*status, sep="\n")
     html, csv = render(state, events, status, day, ok)
     return html, csv, ok
@@ -108,7 +114,9 @@ def main():
         records = baseline.get("records", {})
         for m, (rows, error) in zip(sources, batches):
             if m.name in ok:
-                events, _ = update(baseline, m.name, rows, day)
+                events, _ = update(
+                    baseline, m.name, rows, day, sampled=getattr(m, "sampled", False)
+                )
                 if any(e[0] != "gone" for e in events):
                     raise RuntimeError("Unexpected changes on replay")
         if set(records) != set(state.get("records", {})):
@@ -116,7 +124,7 @@ def main():
         active = [
             r
             for r in state.get("records", {}).values()
-            if r["source"] in ok and not r["miss"]
+            if r["source"] in ok and not r["miss"] and not r.get("outside_sample")
         ]
         print(
             "Fresh matches",
