@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+report.html
+active.csv
+pending.json
+day.txt
+.env*

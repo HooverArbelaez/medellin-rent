@@ -1,0 +1,50 @@
+import time, requests
+from protego import Protego
+from functools import lru_cache
+
+
+class Client:
+    def __init__(self, host):
+        self.host = host
+        self.start = 0
+        self.agent = "MedellinRentMonitor"
+        self.rules = Protego.parse(self.get("/robots.txt"))
+
+    @lru_cache(128)
+    def get(self, path):
+        url = self.host + path
+        if path != "/robots.txt" and not self.rules.can_fetch(url, self.agent):
+            raise RuntimeError("robots.txt restriction")
+        for attempt in range(3):
+            time.sleep(
+                max(
+                    0,
+                    self.start
+                    + max(
+                        3,
+                        getattr(self, "rules", None)
+                        and self.rules.crawl_delay(self.agent)
+                        or 0,
+                    )
+                    - time.monotonic(),
+                )
+            )
+            self.start = time.monotonic()
+            try:
+                r = requests.get(
+                    url,
+                    headers={"User-Agent": self.agent + "/1.0"},
+                    allow_redirects=False,
+                    timeout=25,
+                )
+                if r.status_code == 200:
+                    t = r.content.decode("utf-8-sig", errors="replace")
+                    if "cf-chl-" in t or "Just a moment..." in t:
+                        raise RuntimeError("Challenge, stopped")
+                    return t
+                if r.status_code not in (408, 500, 502, 503, 504):
+                    raise RuntimeError("HTTP " + str(r.status_code))
+            except (requests.Timeout, requests.ConnectionError):
+                pass
+            time.sleep(4 * 2**attempt)
+        raise RuntimeError("Temporary failure after retries")

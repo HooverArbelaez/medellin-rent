@@ -1,0 +1,11 @@
+{
+  "sender": "GMAIL_USER",
+  "recipients": ["REPORT_TO"],
+  "groups": {"A":[90,null],"B":[50,60]},
+  "neighborhoods": [],
+  "rent_range": [null,null],
+  "review_rent": [300000,100000000],
+  "review_area": [10,1000],
+  "review_per_m2": [4000,400000],
+  "home": {"neighborhood":null,"area":null,"bedrooms":null,"bathrooms":null,"parking":null,"estrato":null,"furnished":null,"admin":null}
+}

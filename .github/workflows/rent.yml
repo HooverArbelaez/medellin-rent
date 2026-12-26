@@ -1,0 +1,45 @@
+name: Medellin rents
+on:
+  push:
+    paths: ['.github/workflows/rent.yml', 'manual-run.txt']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [probe, manual]
+        default: probe
+        description: "probe checks access only. manual sends an email."
+  schedule:
+    - cron: '0 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: rent-history
+  cancel-in-progress: false
+jobs:
+  report:
+    if: github.repository == 'HooverArbelaez/medellin-rent' && github.ref_name == github.event.repository.default_branch && (github.event_name != 'schedule' || vars.DAILY_ENABLED != 'false')
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -r requirements.txt
+          python -m unittest -v
+          git config user.name "Rent reporter"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: python run.py "$MODE"
+        env:
+          HOME_PROFILE: ${{ secrets.HOME_PROFILE }}
+          MODE: ${{ github.event_name == 'schedule' && 'schedule' || (github.event_name == 'push' && github.event.head_commit.message == 'Manual rent report' && 'manual') || inputs.mode || 'probe' }}
+      - if: hashFiles('day.txt') != '' && (github.event_name == 'schedule' || inputs.mode == 'manual' || github.event.head_commit.message == 'Manual rent report')
+        run: python send.py
+        env:
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
