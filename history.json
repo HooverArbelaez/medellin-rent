@@ -3401,7 +3401,7 @@
    "flag": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28",
-   "miss": 0,
+   "miss": 1,
    "history": [
     [
      "2026-12-28",
@@ -5013,7 +5013,7 @@
    "flag": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28",
-   "miss": 0,
+   "miss": 1,
    "history": [
     [
      "2026-12-28",
@@ -7376,7 +7376,8 @@
      6900000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194727959": {
    "source": "Fincaraíz",
@@ -7407,7 +7408,8 @@
      5500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194745707": {
    "source": "Fincaraíz",
@@ -7438,7 +7440,8 @@
      5700000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194651346": {
    "source": "Fincaraíz",
@@ -7469,7 +7472,8 @@
      2700000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194629556": {
    "source": "Fincaraíz",
@@ -7531,7 +7535,8 @@
      4200000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194706445": {
    "source": "Fincaraíz",
@@ -7562,7 +7567,8 @@
      2400000
     ]
    ],
-   "duplicate": "possible duplicate of https://www.oportunidadinmobiliaria.com/inmueble/1479"
+   "duplicate": "possible duplicate of https://www.oportunidadinmobiliaria.com/inmueble/1479",
+   "outside_sample": true
   },
   "Fincaraíz:194786073": {
    "source": "Fincaraíz",
@@ -7593,7 +7599,8 @@
      8950000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194542552": {
    "source": "Fincaraíz",
@@ -7624,7 +7631,8 @@
      1800000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz:194763491": {
    "source": "Fincaraíz",
@@ -7655,7 +7663,8 @@
      4400000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3806605": {
    "source": "Ciencuadras",
@@ -7841,7 +7850,8 @@
      5500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3727554": {
    "source": "Ciencuadras",
@@ -7872,7 +7882,8 @@
      4500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3903231": {
    "source": "Ciencuadras",
@@ -7903,7 +7914,8 @@
      5435000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3953493": {
    "source": "Ciencuadras",
@@ -7934,7 +7946,8 @@
      6500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3848906": {
    "source": "Ciencuadras",
@@ -7965,7 +7978,8 @@
      2400000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:2972445": {
    "source": "Ciencuadras",
@@ -7996,7 +8010,8 @@
      3100000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3920942": {
    "source": "Ciencuadras",
@@ -8027,7 +8042,8 @@
      4000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3240641": {
    "source": "Ciencuadras",
@@ -8058,7 +8074,8 @@
      14700000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Ciencuadras:3899142": {
    "source": "Ciencuadras",
@@ -8089,7 +8106,8 @@
      2950000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:687-M7286335": {
    "source": "Metrocuadrado",
@@ -8306,7 +8324,8 @@
      6000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22283-M7300553": {
    "source": "Metrocuadrado",
@@ -8337,7 +8356,8 @@
      5350000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22283-M7297783": {
    "source": "Metrocuadrado",
@@ -8368,7 +8388,8 @@
      3000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22283-M7300555": {
    "source": "Metrocuadrado",
@@ -8399,7 +8420,8 @@
      6150000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:24316-M7112696": {
    "source": "Metrocuadrado",
@@ -8492,7 +8514,8 @@
      10000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:24316-M7112787": {
    "source": "Metrocuadrado",
@@ -8585,7 +8608,8 @@
      5500000
     ]
    ],
-   "duplicate": "possible duplicate of https://www.bienesyasociados.co/inmueble/1549"
+   "duplicate": "possible duplicate of https://www.bienesyasociados.co/inmueble/1549",
+   "outside_sample": true
   },
   "Metrocuadrado:24316-M7112809": {
    "source": "Metrocuadrado",
@@ -8647,7 +8671,8 @@
      10500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:21484-M7013138": {
    "source": "Metrocuadrado",
@@ -8678,7 +8703,8 @@
      4350000
     ]
    ],
-   "duplicate": "possible duplicate of https://www.bienesyasociados.co/inmueble/919"
+   "duplicate": "possible duplicate of https://www.bienesyasociados.co/inmueble/919",
+   "outside_sample": true
   },
   "Metrocuadrado:24316-M7112805": {
    "source": "Metrocuadrado",
@@ -8740,7 +8766,8 @@
      16000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22283-M7300563": {
    "source": "Metrocuadrado",
@@ -8771,7 +8798,8 @@
      3600000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22283-M7300552": {
    "source": "Metrocuadrado",
@@ -8802,7 +8830,8 @@
      6950000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:2996-M6919618": {
    "source": "Metrocuadrado",
@@ -8864,7 +8893,8 @@
      7500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:22210-M7113297": {
    "source": "Metrocuadrado",
@@ -8895,7 +8925,8 @@
      5500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:5175-M5328353": {
    "source": "Metrocuadrado",
@@ -8926,7 +8957,8 @@
      7200000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:233-M6381096": {
    "source": "Metrocuadrado",
@@ -8988,7 +9020,8 @@
      6300000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:19474-M6380430": {
    "source": "Metrocuadrado",
@@ -9019,7 +9052,8 @@
      5300000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:2996-M6919501": {
    "source": "Metrocuadrado",
@@ -9143,7 +9177,8 @@
      8000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:16254-M6472337": {
    "source": "Metrocuadrado",
@@ -9174,8 +9209,7 @@
      16000000
     ]
    ],
-   "duplicate": "",
-   "outside_sample": true
+   "duplicate": ""
   },
   "Metrocuadrado:16254-M6395081": {
    "source": "Metrocuadrado",
@@ -9268,7 +9302,8 @@
      4950000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:98-M6821198": {
    "source": "Metrocuadrado",
@@ -9361,7 +9396,8 @@
      9000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Metrocuadrado:12133-M7204814": {
    "source": "Metrocuadrado",
@@ -10607,7 +10643,8 @@
      1900000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz La Estrella:194518297": {
    "source": "Fincaraíz La Estrella",
@@ -10644,7 +10681,8 @@
      2700000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Sabaneta:194313123": {
    "source": "Fincaraíz Sabaneta",
@@ -11284,7 +11322,7 @@
    "comuna": null,
    "estrato": 3,
    "area": 73,
-   "rent": 2400000,
+   "rent": 2300000,
    "admin": null,
    "included": null,
    "bedrooms": 3,
@@ -11298,7 +11336,7 @@
    "elevator": "Yes",
    "balcony": "Yes",
    "group": "C",
-   "per_m2": 32876.71,
+   "per_m2": 31506.85,
    "total": null,
    "flag": "",
    "first_seen": "2026-12-28",
@@ -11308,6 +11346,10 @@
     [
      "2026-12-28",
      2400000
+    ],
+    [
+     "2026-12-28",
+     2300000
     ]
    ],
    "duplicate": ""
@@ -11347,7 +11389,8 @@
      2900000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Sabaneta:194630011": {
    "source": "Fincaraíz Sabaneta",
@@ -11384,7 +11427,8 @@
      3400000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Itagüí:194681985": {
    "source": "Fincaraíz Itagüí",
@@ -11828,7 +11872,8 @@
      3600000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Itagüí:194751377": {
    "source": "Fincaraíz Itagüí",
@@ -11865,7 +11910,8 @@
      5500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Itagüí:194748670": {
    "source": "Fincaraíz Itagüí",
@@ -11902,7 +11948,8 @@
      4600000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Envigado:194771667": {
    "source": "Fincaraíz Envigado",
@@ -12087,7 +12134,8 @@
      6000000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Envigado:194711027": {
    "source": "Fincaraíz Envigado",
@@ -12420,7 +12468,8 @@
      6500000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Envigado:194632220": {
    "source": "Fincaraíz Envigado",
@@ -12457,7 +12506,8 @@
      5200000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Envigado:194733442": {
    "source": "Fincaraíz Envigado",
@@ -12494,7 +12544,8 @@
      3900000
     ]
    ],
-   "duplicate": ""
+   "duplicate": "",
+   "outside_sample": true
   },
   "Fincaraíz Envigado:194756207": {
    "source": "Fincaraíz Envigado",
@@ -12531,107 +12582,1551 @@
      5300000
     ]
    ],
+   "duplicate": "",
+   "outside_sample": true
+  },
+  "Fincaraíz:194536342": {
+   "source": "Fincaraíz",
+   "id": "194536342",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-medellin/194536342",
+   "title": "Apartamento en arriendo · Medellín · 194536342",
+   "neighborhood": null,
+   "comuna": "La Candelaria",
+   "estrato": 5,
+   "area": 98,
+   "rent": 4500000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 3,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 45918.37,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     4500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz:194626771": {
+   "source": "Fincaraíz",
+   "id": "194626771",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-el-tesoro-medellin/194626771",
+   "title": "Apartamento en arriendo · Medellín · 194626771",
+   "neighborhood": "El Tesoro",
+   "comuna": null,
+   "estrato": 6,
+   "area": 145,
+   "rent": 12500000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 2,
+   "furnished": "furnished",
+   "group": "A",
+   "per_m2": 86206.9,
+   "total": 12500000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     12500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz:194632795": {
+   "source": "Fincaraíz",
+   "id": "194632795",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-la-castellana-medellin/194632795",
+   "title": "Apartamento en arriendo · Medellín · 194632795",
+   "neighborhood": "La Castellana",
+   "comuna": null,
+   "estrato": 110,
+   "area": 105,
+   "rent": 3000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 28571.43,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz:194687523": {
+   "source": "Fincaraíz",
+   "id": "194687523",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-el-poblado-medellin/194687523",
+   "title": "Apartamento en arriendo · Medellín · 194687523",
+   "neighborhood": "El Poblado",
+   "comuna": null,
+   "estrato": 5,
+   "area": 180,
+   "rent": 9000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 50000.0,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     9000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3869018": {
+   "source": "Ciencuadras",
+   "id": "3869018",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-villa-carlota-medellin-3869018",
+   "title": "Apartamento en arriendo · Medellín · 3869018",
+   "neighborhood": "Villa Carlota",
+   "comuna": null,
+   "estrato": null,
+   "area": 96.0,
+   "rent": 3700000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 4,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 38541.67,
+   "total": 3700000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3700000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3919959": {
+   "source": "Ciencuadras",
+   "id": "3919959",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-los-balsos-no-1-medellin-3919959",
+   "title": "Apartamento en arriendo · Medellín · 3919959",
+   "neighborhood": "Los Balsos No. 1",
+   "comuna": null,
+   "estrato": null,
+   "area": 95.0,
+   "rent": 7500000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 78947.37,
+   "total": 7500000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     7500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3914225": {
+   "source": "Ciencuadras",
+   "id": "3914225",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-alejandria-medellin-3914225",
+   "title": "Apartamento en arriendo · Medellín · 3914225",
+   "neighborhood": "Alejandria",
+   "comuna": null,
+   "estrato": null,
+   "area": 182.27,
+   "rent": 10000000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 54863.66,
+   "total": 10000000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     10000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3984151": {
+   "source": "Ciencuadras",
+   "id": "3984151",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-los-balsos-no-1-medellin-3984151",
+   "title": "Apartamento en arriendo · Medellín · 3984151",
+   "neighborhood": "Los Balsos No.1",
+   "comuna": null,
+   "estrato": null,
+   "area": 275.0,
+   "rent": 11000000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 40000.0,
+   "total": 11000000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     11000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3982299": {
+   "source": "Ciencuadras",
+   "id": "3982299",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-otros-medellin-3982299",
+   "title": "Apartamento en arriendo · Medellín · 3982299",
+   "neighborhood": null,
+   "comuna": null,
+   "estrato": null,
+   "area": 125.0,
+   "rent": 5200000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 41600.0,
+   "total": 5200000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     5200000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3978052": {
+   "source": "Ciencuadras",
+   "id": "3978052",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-cucaracho-medellin-3978052",
+   "title": "Apartamento en arriendo · Medellín · 3978052",
+   "neighborhood": "Cucaracho",
+   "comuna": null,
+   "estrato": null,
+   "area": 55.0,
+   "rent": 1400000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 2,
+   "bathrooms": 1,
+   "parking": 0,
+   "furnished": null,
+   "group": "B",
+   "per_m2": 25454.55,
+   "total": 1400000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     1400000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3974062": {
+   "source": "Ciencuadras",
+   "id": "3974062",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-loma-de-los-bernal-medellin-3974062",
+   "title": "Apartamento en arriendo · Medellín · 3974062",
+   "neighborhood": "Loma De Los Bernal",
+   "comuna": null,
+   "estrato": null,
+   "area": 50.0,
+   "rent": 2400000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "parking": 2,
+   "furnished": null,
+   "group": "B",
+   "per_m2": 48000.0,
+   "total": 2400000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2400000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3969890": {
+   "source": "Ciencuadras",
+   "id": "3969890",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-otros-medellin-3969890",
+   "title": "Apartamento en arriendo · Medellín · 3969890",
+   "neighborhood": null,
+   "comuna": null,
+   "estrato": null,
+   "area": 50.0,
+   "rent": 1300000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 1,
+   "bathrooms": 1,
+   "parking": 0,
+   "furnished": null,
+   "group": "B",
+   "per_m2": 26000.0,
+   "total": 1300000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     1300000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3990384": {
+   "source": "Ciencuadras",
+   "id": "3990384",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-castropol-medellin-3990384",
+   "title": "Apartamento en arriendo · Medellín · 3990384",
+   "neighborhood": "Castropol",
+   "comuna": null,
+   "estrato": null,
+   "area": 92.0,
+   "rent": 5500000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 59782.61,
+   "total": 5500000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     5500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Ciencuadras:3974678": {
+   "source": "Ciencuadras",
+   "id": "3974678",
+   "url": "https://www.ciencuadras.com/inmueble/apartamento-en-arriendo-en-velodromo-medellin-3974678",
+   "title": "Apartamento en arriendo · Medellín · 3974678",
+   "neighborhood": "Velodromo",
+   "comuna": null,
+   "estrato": null,
+   "area": 95.0,
+   "rent": 2900000,
+   "admin": null,
+   "included": true,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 30526.32,
+   "total": 2900000,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2900000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16487-M6549981": {
+   "source": "Metrocuadrado",
+   "id": "16487-M6549981",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-el-poblado-3-habitaciones-2-banos-1-garajes/16487-M6549981",
+   "title": "Apartamento en arriendo · Medellín · 16487-M6549981",
+   "neighborhood": "El Poblado",
+   "comuna": null,
+   "estrato": 5,
+   "area": 104,
+   "rent": 6000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 57692.31,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     6000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16487-M6549976": {
+   "source": "Metrocuadrado",
+   "id": "16487-M6549976",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-el-poblado-3-habitaciones-3-banos-3-garajes/16487-M6549976",
+   "title": "Apartamento en arriendo · Medellín · 16487-M6549976",
+   "neighborhood": "El Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 272,
+   "rent": 15000000,
+   "admin": 2300000,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 3,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 55147.06,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     15000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16254-M4579978": {
+   "source": "Metrocuadrado",
+   "id": "16254-M4579978",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-el-velodromo-4-habitaciones-4-banos-1-garajes/16254-M4579978",
+   "title": "Apartamento en arriendo · Medellín · 16254-M4579978",
+   "neighborhood": "El Velodromo",
+   "comuna": null,
+   "estrato": 5,
+   "area": 255,
+   "rent": 4600000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 18039.22,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     4600000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16254-M6618756": {
+   "source": "Metrocuadrado",
+   "id": "16254-M6618756",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-poblado-2-habitaciones-3-banos-2-garajes/16254-M6618756",
+   "title": "Apartamento en arriendo · Medellín · 16254-M6618756",
+   "neighborhood": "Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 92,
+   "rent": 6800000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 3,
+   "parking": 2,
+   "furnished": "furnished",
+   "group": "A",
+   "per_m2": 73913.04,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     6800000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16254-M6477253": {
+   "source": "Metrocuadrado",
+   "id": "16254-M6477253",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-poblado-3-habitaciones-3-banos-2-garajes/16254-M6477253",
+   "title": "Apartamento en arriendo · Medellín · 16254-M6477253",
+   "neighborhood": "Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 150,
+   "rent": 6500000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 43333.33,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     6500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16254-M6949149": {
+   "source": "Metrocuadrado",
+   "id": "16254-M6949149",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-poblado-3-habitaciones-5-banos-2-garajes/16254-M6949149",
+   "title": "Apartamento en arriendo · Medellín · 16254-M6949149",
+   "neighborhood": "Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 240,
+   "rent": 13000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 5,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 54166.67,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     13000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16487-M6134103": {
+   "source": "Metrocuadrado",
+   "id": "16487-M6134103",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-san-lucas-2-habitaciones-3-banos-2-garajes/16487-M6134103",
+   "title": "Apartamento en arriendo · Medellín · 16487-M6134103",
+   "neighborhood": "San Lucas",
+   "comuna": null,
+   "estrato": 6,
+   "area": 150,
+   "rent": 7300000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 3,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 48666.67,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     7300000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:16254-M6997194": {
+   "source": "Metrocuadrado",
+   "id": "16254-M6997194",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-poblado-4-habitaciones-4-banos-4-garajes/16254-M6997194",
+   "title": "Apartamento en arriendo · Medellín · 16254-M6997194",
+   "neighborhood": "Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 170,
+   "rent": 9000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "parking": 4,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 52941.18,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     9000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:233-M6312353": {
+   "source": "Metrocuadrado",
+   "id": "233-M6312353",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-astorga-3-habitaciones-4-banos-2-garajes/233-M6312353",
+   "title": "Apartamento en arriendo · Medellín · 233-M6312353",
+   "neighborhood": "Astorga",
+   "comuna": null,
+   "estrato": 6,
+   "area": 214,
+   "rent": 12000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 56074.77,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     12000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:233-M6042247": {
+   "source": "Metrocuadrado",
+   "id": "233-M6042247",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-el-tesoro-4-habitaciones-4-banos-2-garajes/233-M6042247",
+   "title": "Apartamento en arriendo · Medellín · 233-M6042247",
+   "neighborhood": "El Tesoro",
+   "comuna": null,
+   "estrato": 6,
+   "area": 156,
+   "rent": 6000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 4,
+   "bathrooms": 4,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 38461.54,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     6000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:17122-M7273201": {
+   "source": "Metrocuadrado",
+   "id": "17122-M7273201",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-los-balsos-3-habitaciones-4-banos-3-garajes/17122-M7273201",
+   "title": "Apartamento en arriendo · Medellín · 17122-M7273201",
+   "neighborhood": "Los Balsos",
+   "comuna": null,
+   "estrato": 6,
+   "area": 268,
+   "rent": 19000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 3,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 70895.52,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     19000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:2996-M6919565": {
+   "source": "Metrocuadrado",
+   "id": "2996-M6919565",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-los-balsos-no1-2-habitaciones-1-banos/2996-M6919565",
+   "title": "Apartamento en arriendo · Medellín · 2996-M6919565",
+   "neighborhood": "Los Balsos No1",
+   "comuna": null,
+   "estrato": 6,
+   "area": 60,
+   "rent": 8000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 1,
+   "parking": 0,
+   "furnished": "furnished",
+   "group": "B",
+   "per_m2": 133333.33,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     8000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:10710-M7302708": {
+   "source": "Metrocuadrado",
+   "id": "10710-M7302708",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-poblado-4-habitaciones-5-banos-2-garajes/10710-M7302708",
+   "title": "Apartamento en arriendo · Medellín · 10710-M7302708",
+   "neighborhood": "Poblado",
+   "comuna": null,
+   "estrato": 6,
+   "area": 400,
+   "rent": 18000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 4,
+   "bathrooms": 5,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 45000.0,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     18000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:4673-M7302578": {
+   "source": "Metrocuadrado",
+   "id": "4673-M7302578",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-la-castellana-3-habitaciones-1-garajes/4673-M7302578",
+   "title": "Apartamento en arriendo · Medellín · 4673-M7302578",
+   "neighborhood": "La Castellana",
+   "comuna": null,
+   "estrato": 5,
+   "area": 115,
+   "rent": 4300000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 0,
+   "parking": 1,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 37391.3,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     4300000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Metrocuadrado:98-M5584978": {
+   "source": "Metrocuadrado",
+   "id": "98-M5584978",
+   "url": "https://www.metrocuadrado.com/inmueble/arriendo-apartamento-medellin-medellin-5-habitaciones-5-banos-2-garajes/98-M5584978",
+   "title": "Apartamento en arriendo · Medellín · 98-M5584978",
+   "neighborhood": "Medellin",
+   "comuna": null,
+   "estrato": 6,
+   "area": 260,
+   "rent": 18000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 5,
+   "bathrooms": 5,
+   "parking": 2,
+   "furnished": null,
+   "group": "A",
+   "per_m2": 69230.77,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     18000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz La Estrella:194532938": {
+   "source": "Fincaraíz La Estrella",
+   "id": "194532938",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-toledo-la-estrella/194532938",
+   "title": "Apartamento en arriendo · La Estrella · 194532938",
+   "neighborhood": "Toledo",
+   "comuna": null,
+   "estrato": 3,
+   "area": 76,
+   "rent": 3100000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "La Estrella",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": null,
+   "balcony": null,
+   "group": "C",
+   "per_m2": 40789.47,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3100000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz La Estrella:194532949": {
+   "source": "Fincaraíz La Estrella",
+   "id": "194532949",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-la-estrella/194532949",
+   "title": "Apartamento en arriendo · La Estrella · 194532949",
+   "neighborhood": null,
+   "comuna": null,
+   "estrato": 3,
+   "area": 75,
+   "rent": 3200000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "La Estrella",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": null,
+   "balcony": null,
+   "group": "C",
+   "per_m2": 42666.67,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3200000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz La Estrella:194532934": {
+   "source": "Fincaraíz La Estrella",
+   "id": "194532934",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-la-aldea-la-estrella/194532934",
+   "title": "Apartamento en arriendo · La Estrella · 194532934",
+   "neighborhood": "La Aldea",
+   "comuna": null,
+   "estrato": 4,
+   "area": 80,
+   "rent": 2600000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "La Estrella",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": null,
+   "balcony": null,
+   "group": "C",
+   "per_m2": 32500.0,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2600000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Sabaneta:194544090": {
+   "source": "Fincaraíz Sabaneta",
+   "id": "194544090",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-las-lomitas-sabaneta/194544090",
+   "title": "Apartamento en arriendo · Sabaneta · 194544090",
+   "neighborhood": "Las Lomitas",
+   "comuna": null,
+   "estrato": 4,
+   "area": 75,
+   "rent": 3000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Sabaneta",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": null,
+   "balcony": null,
+   "group": "C",
+   "per_m2": 40000.0,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Sabaneta:194544287": {
+   "source": "Fincaraíz Sabaneta",
+   "id": "194544287",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-la-doctora-sabaneta/194544287",
+   "title": "Apartamento en arriendo · Sabaneta · 194544287",
+   "neighborhood": "La Doctora",
+   "comuna": null,
+   "estrato": 4,
+   "area": 99,
+   "rent": 3700000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 1,
+   "furnished": null,
+   "city": "Sabaneta",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": null,
+   "balcony": null,
+   "group": "C",
+   "per_m2": 37373.74,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3700000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Itagüí:194790941": {
+   "source": "Fincaraíz Itagüí",
+   "id": "194790941",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-el-guayabo-itagui/194790941",
+   "title": "Apartamento en arriendo · Itagüí · 194790941",
+   "neighborhood": "El Guayabo",
+   "comuna": "Zona Rural",
+   "estrato": 3,
+   "area": 55,
+   "rent": 2400000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Itagüí",
+   "pool": null,
+   "green": null,
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 43636.36,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2400000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Itagüí:194790419": {
+   "source": "Fincaraíz Itagüí",
+   "id": "194790419",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-itagui/194790419",
+   "title": "Apartamento en arriendo · Itagüí · 194790419",
+   "neighborhood": null,
+   "comuna": "Zona Rural",
+   "estrato": 3,
+   "area": 62,
+   "rent": 2500000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Itagüí",
+   "pool": null,
+   "green": null,
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 40322.58,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2500000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Itagüí:194790820": {
+   "source": "Fincaraíz Itagüí",
+   "id": "194790820",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-viviendas-del-sur-itagui/194790820",
+   "title": "Apartamento en arriendo · Itagüí · 194790820",
+   "neighborhood": "Viviendas Del Sur",
+   "comuna": "Zona Rural",
+   "estrato": 3,
+   "area": 55,
+   "rent": 2300000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Itagüí",
+   "pool": null,
+   "green": null,
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 41818.18,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2300000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Itagüí:194680510": {
+   "source": "Fincaraíz Itagüí",
+   "id": "194680510",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-viviendas-del-sur-itagui/194680510",
+   "title": "Apartamento en arriendo · Itagüí · 194680510",
+   "neighborhood": "Viviendas Del Sur",
+   "comuna": "Zona Rural",
+   "estrato": 3,
+   "area": 59,
+   "rent": 2150000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Itagüí",
+   "pool": "Yes",
+   "green": "Yes",
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 36440.68,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     2150000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Envigado:194789264": {
+   "source": "Fincaraíz Envigado",
+   "id": "194789264",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-el-portal-envigado/194789264",
+   "title": "Apartamento en arriendo · Envigado · 194789264",
+   "neighborhood": "El Portal",
+   "comuna": null,
+   "estrato": 5,
+   "area": 130,
+   "rent": 4700000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 4,
+   "parking": 2,
+   "furnished": null,
+   "city": "Envigado",
+   "pool": null,
+   "green": null,
+   "gym": null,
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 36153.85,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     4700000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Envigado:194697425": {
+   "source": "Fincaraíz Envigado",
+   "id": "194697425",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-comuna-5-envigado/194697425",
+   "title": "Apartamento en arriendo · Envigado · 194697425",
+   "neighborhood": null,
+   "comuna": null,
+   "estrato": 4,
+   "area": 78,
+   "rent": 6900000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": "furnished",
+   "city": "Envigado",
+   "pool": "Yes",
+   "green": null,
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 88461.54,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     6900000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Envigado:194763179": {
+   "source": "Fincaraíz Envigado",
+   "id": "194763179",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-la-cuenca-envigado/194763179",
+   "title": "Apartamento en arriendo · Envigado · 194763179",
+   "neighborhood": "La Cuenca",
+   "comuna": "Comuna 7",
+   "estrato": 4,
+   "area": 70,
+   "rent": 3000000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 2,
+   "parking": 1,
+   "furnished": null,
+   "city": "Envigado",
+   "pool": "Yes",
+   "green": "Yes",
+   "gym": null,
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 42857.14,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     3000000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Envigado:194747829": {
+   "source": "Fincaraíz Envigado",
+   "id": "194747829",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-envigado/194747829",
+   "title": "Apartamento en arriendo · Envigado · 194747829",
+   "neighborhood": "Zona Centro",
+   "comuna": "Comuna 9",
+   "estrato": 5,
+   "area": 116,
+   "rent": 5800000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 3,
+   "bathrooms": 3,
+   "parking": 2,
+   "furnished": null,
+   "city": "Envigado",
+   "pool": "Yes",
+   "green": "Yes",
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 50000.0,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     5800000
+    ]
+   ],
+   "duplicate": ""
+  },
+  "Fincaraíz Envigado:194775502": {
+   "source": "Fincaraíz Envigado",
+   "id": "194775502",
+   "url": "https://www.fincaraiz.com.co/apartamento-en-arriendo-en-loma-del-esmeraldal-envigado/194775502",
+   "title": "Apartamento en arriendo · Envigado · 194775502",
+   "neighborhood": "Loma Del Esmeraldal",
+   "comuna": "Comuna 4",
+   "estrato": 5,
+   "area": 78,
+   "rent": 4800000,
+   "admin": null,
+   "included": null,
+   "bedrooms": 2,
+   "bathrooms": 2,
+   "parking": 2,
+   "furnished": null,
+   "city": "Envigado",
+   "pool": "Yes",
+   "green": "Yes",
+   "gym": "Yes",
+   "elevator": "Yes",
+   "balcony": "Yes",
+   "group": "C",
+   "per_m2": 61538.46,
+   "total": null,
+   "flag": "",
+   "first_seen": "2026-12-28",
+   "last_seen": "2026-12-28",
+   "miss": 0,
+   "history": [
+    [
+     "2026-12-28",
+     4800000
+    ]
+   ],
    "duplicate": ""
   }
  },
  "counts": {
   "Construcasas": [
    40,
+   40,
    40
   ],
   "Santillana": [
+   11,
    11,
    11
   ],
   "Integridad": [
    54,
+   54,
    54
   ],
   "Bienes y Asociados": [
    13,
-   13
+   13,
+   12
   ],
   "Casa Baluarte": [
+   2,
    2,
    2
   ],
   "Futurama": [
    5,
+   5,
    5
   ],
   "652 GI": [
+   7,
    7,
    7
   ],
   "Hábitat Grupo": [
    22,
+   22,
    22
   ],
   "Jiménez Asociados": [
+   5,
    5,
    5
   ],
   "La 99": [
    4,
-   4
+   4,
+   3
   ],
   "Los Dukes": [
+   5,
    5,
    5
   ],
   "Metrópolis": [
    7,
+   7,
    7
   ],
   "Nuevo Milenio": [
+   5,
    5,
    5
   ],
   "Oportunidad Inmobiliaria": [
    10,
+   10,
    10
   ],
   "Ramírez H": [
+   10,
    10,
    10
   ],
   "Rogelio Acosta": [
    16,
+   16,
    16
   ],
   "Trianon": [
+   16,
    16,
    16
   ],
   "Tu Vivienda": [
    2,
+   2,
    2
   ],
   "Fincaraíz": [
    13,
-   13
+   13,
+   8
   ],
   "Ciencuadras": [
    14,
-   14
+   14,
+   15
   ],
   "Metrocuadrado": [
    43,
-   42
+   42,
+   39
   ],
   "Fincaraíz Caldas": [
+   18,
    18
   ],
   "Fincaraíz La Estrella": [
-   15
+   15,
+   16
   ],
   "Fincaraíz Sabaneta": [
+   20,
    20
   ],
   "Fincaraíz Itagüí": [
-   14
+   14,
+   15
   ],
   "Fincaraíz Envigado": [
+   17,
    17
   ]
  },
@@ -12666,17 +14161,17 @@
     "Tu Vivienda"
    ],
    "groups": {
-    "A": 200,
-    "B": 103,
-    "C": 84
+    "A": 197,
+    "B": 99,
+    "C": 86
    }
   }
  },
  "daily": {
   "2026-12-28": {
    "Afurnished": [
-    8500000,
-    9,
+    8000000.0,
+    10,
     [
      "652 GI",
      "Bienes y Asociados",
@@ -12739,8 +14234,8 @@
     ]
    ],
    "Anot stated": [
-    5000000,
-    187,
+    4950000,
+    185,
     [
      "652 GI",
      "Bienes y Asociados",
@@ -12771,7 +14266,7 @@
     ]
    ],
    "Bfurnished": [
-    3450000.0,
+    4125000.0,
     6,
     [
      "652 GI",
@@ -12803,8 +14298,8 @@
     ]
    ],
    "Bnot stated": [
-    2100000.0,
-    96,
+    2050000.0,
+    92,
     [
      "652 GI",
      "Bienes y Asociados",
@@ -12835,5 +14330,6 @@
     ]
    ]
   }
- }
+ },
+ "reserved": "2026-12-28"
 }
