@@ -43,11 +43,12 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
           CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
+          CRUZ_BRAVE_SEARCH_KEY: ${{ secrets.CRUZ_BRAVE_SEARCH_KEY }}
           CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
         run: |
           python - <<'PYTHON'
           import os
-          names=['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN','GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','CRUZ_PROPERTIES']
+          names=['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN','GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','CRUZ_PROPERTIES','CRUZ_BRAVE_SEARCH_KEY']
           print('Missing settings', [n for n in names if not os.getenv(n)])
           PYTHON
       - if: github.event_name == 'push' || inputs.mode == 'probe'
