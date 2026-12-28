@@ -253,3 +253,12 @@ class Tests(unittest.TestCase):
         for name,tier in [('Bello Oriente',2),('Manrique Oriental',3)]:
             r=extract(post(text=f'Arriendo casa {name} 650 mil'))
             self.assertEqual((r['neighborhood'],r['priority']),(name,tier))
+
+    def test_facebook_assisted(self):
+        from sources.facebook import summary
+        state={}
+        update(state,form,[dict(post(),Fuente='Facebook'),dict(post(3),Fuente='Marketplace')],D)
+        lines=summary(state,D,True)
+        self.assertIn('Facebook groups · 1 active',lines[1])
+        self.assertIn('Marketplace · 1 active',lines[2])
+        self.assertIn('form unavailable',summary(state,D,False)[1])

@@ -1,3 +1,4 @@
+from sources import facebook
 from monitor import update, report, cfg, form, agencies, disabled
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -28,6 +29,7 @@ def collect(state, today, modules):
         status.append(mod.name + " · skipped · " + mod.skip)
     for s in status:
         if not s.startswith("Form"): print(s)
+    status.extend(facebook.summary(state,today,any(s.startswith("Form ·") for s in status)))
     return report(state, today, status, review)
 
 
