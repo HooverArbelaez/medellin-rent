@@ -42,14 +42,12 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
-          SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
           CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
           CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
           python - <<'PYTHON'
           import os
-          names=['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN','GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','SHEET_ID','SHEETS_KEY','CRUZ_PROPERTIES']
+          names=['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN','GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','CRUZ_PROPERTIES']
           print('Missing settings', [n for n in names if not os.getenv(n)])
           PYTHON
       - if: github.event_name == 'push' || inputs.mode == 'probe'
@@ -65,8 +63,6 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
-          SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
           CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
           CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
-          SHEET_ID: ${{ secrets.SHEET_ID }}
         run: python run.py "$MODE"

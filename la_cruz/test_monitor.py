@@ -209,7 +209,7 @@ class Tests(unittest.TestCase):
             post(4, text="Arriendo apartaestudio Santa Inés $850.000 sin balcón"),
         ]
         state = {}
-        with patch.object(form, "collect", return_value=rows):
+        with patch.object(form, "collect", return_value=rows, create=True):
             first, csv = collect(state, D, [form])
             second, csv2 = collect(state, D, [form])
         self.assertEqual(csv, csv2)
@@ -254,11 +254,8 @@ class Tests(unittest.TestCase):
             r=extract(post(text=f'Arriendo casa {name} 650 mil'))
             self.assertEqual((r['neighborhood'],r['priority']),(name,tier))
 
-    def test_facebook_assisted(self):
-        from sources.facebook import summary
-        state={}
-        update(state,form,[dict(post(),Fuente='Facebook'),dict(post(3),Fuente='Marketplace')],D)
-        lines=summary(state,D,True)
-        self.assertIn('Facebook groups · 1 active',lines[1])
-        self.assertIn('Marketplace · 1 active',lines[2])
-        self.assertIn('form unavailable',summary(state,D,False)[1])
+    def test_no_sheet_or_reminder(self):
+        body,_=collect({},D,[])
+        self.assertIn("Meta permission required",body)
+        self.assertNotIn("form",body.lower())
+        self.assertNotIn("sheet",body.lower())

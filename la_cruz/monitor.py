@@ -314,8 +314,6 @@ def report(state, today, status, review):
                 )
             )
     lines += ["\nNeeds review", *(review or ["None"]), "\nSources", *status]
-    if not state.get("lastpost") or age(today, state["lastpost"]) >= 7:
-        lines.append("Reminder · No form submission recorded in the past 7 days.")
     buf = io.StringIO()
     fields = list(
         dict.fromkeys(

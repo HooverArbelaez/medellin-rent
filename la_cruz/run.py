@@ -1,5 +1,5 @@
 from sources import facebook
-from monitor import update, report, cfg, form, agencies, disabled
+from monitor import update, report, cfg, agencies, disabled
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from email.message import EmailMessage
@@ -29,7 +29,7 @@ def collect(state, today, modules):
         status.append(mod.name + " · skipped · " + mod.skip)
     for s in status:
         if not s.startswith("Form"): print(s)
-    status.extend(facebook.summary(state,today,any(s.startswith("Form ·") for s in status)))
+    status.append(facebook.status)
     return report(state, today, status, review)
 
 
@@ -143,7 +143,7 @@ def run(mode):
 
     if os.getenv("GITHUB_ACTIONS") and not os.getenv("GMAIL_APP_PASSWORD") and not all(os.getenv("GMAIL_"+k) for k in ("CLIENT_ID","CLIENT_SECRET","REFRESH_TOKEN")):
         raise RuntimeError("Missing Gmail settings")
-    body, csv = collect(state, today, [form, *agencies])
+    body, csv = collect(state, today, agencies)
     if mode == "preview" and not os.getenv("GITHUB_ACTIONS"):
         Path("preview.txt").write_text(body)
         Path("active.csv").write_text(csv)
