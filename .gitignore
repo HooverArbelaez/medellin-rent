@@ -5,3 +5,6 @@ active.csv
 pending.json
 day.txt
 .env*
+client_secret*.json
+credentials.json
+token.json

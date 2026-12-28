@@ -3,6 +3,7 @@ from pathlib import Path
 import smtplib, ssl, time, os, subprocess, json
 from bs4 import BeautifulSoup
 from core import C
+from gmail_api import Gmail
 
 
 def deliver():
@@ -14,9 +15,10 @@ def deliver():
         for a in os.environ[key].split(",")
         if a.strip()
     ]
-    pw = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")
-    if not user or not pw or not recipients:
-        raise SystemExit("Set all three repository secrets.")
+    oauth = os.getenv("GMAIL_OAUTH_JSON", "").strip()
+    pw = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if not user or not (oauth or pw) or not recipients:
+        raise SystemExit("Set sender, recipient and Gmail credentials in Actions secrets.")
     if any(
         a.count("@") != 1 or any(x.isspace() for x in a) for a in [user, *recipients]
     ):
@@ -34,21 +36,24 @@ def deliver():
         subtype="csv",
         filename="active-" + day + ".csv",
     )
-    for n in range(3):
-        try:
-            smtp = smtplib.SMTP_SSL(
-                "smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=40
-            )
-            smtp.login(user, pw)
-            break
-        except smtplib.SMTPAuthenticationError:
-            raise SystemExit(
-                "Gmail authentication failed. Check the two secrets."
-            ) from None
-        except OSError:
-            if n == 2:
-                raise SystemExit("Gmail unreachable") from None
-            time.sleep(5 * (n + 1))
+    if oauth:
+        smtp = Gmail(oauth)
+    else:
+        for n in range(3):
+            try:
+                smtp = smtplib.SMTP_SSL(
+                    "smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=40
+                )
+                smtp.login(user, pw)
+                break
+            except smtplib.SMTPAuthenticationError:
+                raise SystemExit(
+                    "Gmail authentication failed. Check the two secrets."
+                ) from None
+            except OSError:
+                if n == 2:
+                    raise SystemExit("Gmail unreachable") from None
+                time.sleep(5 * (n + 1))
     # Reserve before DATA. Never retry a send with unknown outcome.
     try:
         Path("pending.json").replace("history.json")
