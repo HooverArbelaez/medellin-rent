@@ -244,3 +244,12 @@ class Tests(unittest.TestCase):
             persist({'reserved':str(D),'private':'hidden'},False)
             write.assert_not_called()
             stamp.assert_called_once_with(str(D))
+
+    def test_oriente_exclusion(self):
+        self.assertEqual(sum(map(len,cfg['areas'])),11)
+        self.assertFalse(areas('Oriente'))
+        self.assertIsNone(extract(post(text='Arriendo casa barrio Oriente 650 mil')))
+        self.assertIsNone(extract(post(Barrio='Oriente')))
+        for name,tier in [('Bello Oriente',2),('Manrique Oriental',3)]:
+            r=extract(post(text=f'Arriendo casa {name} 650 mil'))
+            self.assertEqual((r['neighborhood'],r['priority']),(name,tier))

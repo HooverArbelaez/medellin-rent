@@ -9,8 +9,7 @@
       "Versalles No. 2",
       "María Cano Carambolas",
       "San José La Cima No. 1",
-      "San José La Cima No. 2",
-      "Oriente"
+      "San José La Cima No. 2"
     ],
     [
       "Santa Inés",
@@ -43,5 +42,8 @@
     150000,
     4000000
   ],
-  "recipient_secret": "REPORT_TO"
+  "recipient_secret": "REPORT_TO",
+  "excluded": [
+    "Oriente"
+  ]
 }

@@ -108,6 +108,12 @@ def extract(d):
     if re.search(r"\b(santa cruz|comuna 2)\b", hint):
         return
     found = set(areas(t) + areas(hint))
+    if "Oriente" in cfg.get("excluded", []):
+        remaining = re.sub(r"\bbello[ -]+oriente\b", "", t)
+        if hint in ("oriente", "barrio oriente") or (
+            re.search(r"\boriente\b", remaining) and (not found or re.search(r"\bbarrio oriente\b", remaining))
+        ):
+            return None
     hood, priority = next(iter(found)) if len(found) == 1 else (None, None)
     kind = next(
         (

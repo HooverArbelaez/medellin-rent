@@ -76,6 +76,8 @@ def update(state, module, rows, today):
 def group(data, today):
     output = {}
     for k, r in sorted(data.items(), key=lambda item: item[1]["last"], reverse=True):
+        if r["neighborhood"] in cfg.get("excluded", []):
+            continue
         if r["misses"] >= 3 or (r["channel"] == "Form" and age(today, r["last"]) >= 30):
             continue
         features = tuple(
