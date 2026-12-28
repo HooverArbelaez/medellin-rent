@@ -65,4 +65,5 @@ jobs:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
           CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
+          CRUZ_BRAVE_SEARCH_KEY: ${{ secrets.CRUZ_BRAVE_SEARCH_KEY }}
         run: python run.py "$MODE"

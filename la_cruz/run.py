@@ -29,7 +29,7 @@ def collect(state, today, modules):
         status.append(mod.name + " · skipped · " + mod.skip)
     for s in status:
         if not s.startswith("Form"): print(s)
-    status.append(facebook.status)
+    status.extend(facebook.summary())
     return report(state, today, status, review)
 
 

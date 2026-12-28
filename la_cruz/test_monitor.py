@@ -259,3 +259,32 @@ class Tests(unittest.TestCase):
         self.assertIn("Meta permission required",body)
         self.assertNotIn("form",body.lower())
         self.assertNotIn("sheet",body.lower())
+
+    def test_public_index_search(self):
+        from sources import facebook
+        item = dict(url="https://www.facebook.com/groups/123/posts/456/?tracking=name",
+                    title="Arriendo casa La Cruz Manrique", description="Tel 3101234567")
+        with patch.dict("os.environ", CRUZ_BRAVE_SEARCH_KEY="dummy"), patch.object(facebook.time,"sleep"), patch.object(facebook.requests,"get") as get:
+            get.return_value.status_code=200
+            get.return_value.json.return_value={"web":{"results":[item,item]}}
+            body="\n".join(facebook.summary())
+            self.assertEqual(get.call_count,11)
+            self.assertTrue(all(c.args[0]==facebook.API for c in get.call_args_list))
+            self.assertEqual(body.count("/posts/456"),1)
+            self.assertNotIn("tracking",body)
+            self.assertNotIn("3101234567",body)
+        for title in ["Arriendo casa Santa Cruz Medellín","Venta casa La Cruz Manrique","Arriendo barrio Oriente Medellín"]:
+            self.assertIsNone(facebook.candidate(dict(item,title=title)))
+
+    def test_index_failure(self):
+        from sources import facebook
+        with patch.dict("os.environ", CRUZ_BRAVE_SEARCH_KEY="dummy"),patch.object(facebook.requests,"get") as get:
+            get.return_value.status_code=403
+            self.assertIn("incomplete index", "\n".join(facebook.summary()))
+            self.assertEqual(get.call_count,1)
+
+    def test_no_key_no_request(self):
+        from sources import facebook
+        with patch.dict("os.environ", CRUZ_BRAVE_SEARCH_KEY=""),patch.object(facebook.requests,"get") as get:
+            self.assertIn("Marketplace https", "\n".join(facebook.summary()))
+            get.assert_not_called()
