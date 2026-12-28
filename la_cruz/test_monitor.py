@@ -237,3 +237,10 @@ class Tests(unittest.TestCase):
                 self.assertEqual(history(),{'test':'private data'})
             with patch.dict(os.environ,CRUZ_HISTORY_KEY=os.urandom(32).hex()):
                 self.assertRaises(InvalidToken,cipher().decrypt,x)
+
+    def test_unkeyed_snapshot(self):
+        from run import persist
+        with patch('run.Path.write_bytes') as write,patch('run.Path.write_text') as stamp,patch('run.subprocess.run'):
+            persist({'reserved':str(D),'private':'hidden'},False)
+            write.assert_not_called()
+            stamp.assert_called_once_with(str(D))

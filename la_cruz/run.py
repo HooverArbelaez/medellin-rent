@@ -40,13 +40,20 @@ def history():
     f=Path('history.enc')
     return json.loads(cipher().decrypt(f.read_bytes())) if f.exists() else {}
 
-def persist(state):
-    Path("history.enc").write_bytes(cipher().encrypt(json.dumps(state).encode()))
+def persist(state, encrypted=True):
+    files=[]
+    if encrypted:
+        Path("history.enc").write_bytes(cipher().encrypt(json.dumps(state).encode()))
+        files.append("history.enc")
+    if state.get("reserved"):
+        Path("last-scheduled.txt").write_text(state["reserved"])
+        files.append("last-scheduled.txt")
+    if not files: return
 
     def git(*args):
         subprocess.run(["git", *args], check=True)
 
-    git("add", "history.enc")
+    git("add", *files)
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode:
         git(
             "-c",
@@ -111,7 +118,16 @@ def run(mode):
         raise ValueError()
     today = datetime.now(ZoneInfo("America/Bogota")).date()
     day = today.isoformat()
-    state=history()
+    lock=Path("last-scheduled.txt")
+    if mode=="scheduled" and lock.exists() and lock.read_text().strip()==day:
+        print("Already reserved today")
+        return
+    encrypted=len(os.getenv("CRUZ_HISTORY_KEY",""))>=32
+    try:
+        state=history()
+    except Exception:
+        state={}
+        encrypted=False
     if os.getenv('CRUZ_PROPERTIES'):
         cfg['properties']=json.loads(os.environ['CRUZ_PROPERTIES'])
     if mode == "scheduled" and state.get("reserved") == day:
@@ -122,7 +138,7 @@ def run(mode):
         for k in ("GMAIL_USER", cfg["recipient_secret"])
     ):
         raise RuntimeError("mail settings")
-    if mode!="preview":cipher()
+
     if os.getenv("GITHUB_ACTIONS") and not os.getenv("GMAIL_APP_PASSWORD") and not all(os.getenv("GMAIL_"+k) for k in ("CLIENT_ID","CLIENT_SECRET","REFRESH_TOKEN")):
         raise RuntimeError("Missing Gmail settings")
     body, csv = collect(state, today, [form, *agencies])
@@ -134,7 +150,11 @@ def run(mode):
         state["reserved"] = day
     if mode=="preview":
         body="Test preview · no history changes.\n"+body
-    if mode!="preview":persist(state)
+    if not encrypted:
+        body="Snapshot only · encrypted history unavailable. Weekly and daily comparisons disabled. Check CRUZ_HISTORY_KEY.\n"+body
+    if not os.getenv("CRUZ_PROPERTIES"):
+        body="Property profiles pending · generic criteria only.\n"+body
+    if mode!="preview":persist(state,encrypted)
     deliver(day, body, csv)
     print("Gmail accepted report")
 

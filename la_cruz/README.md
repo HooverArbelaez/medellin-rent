@@ -1,6 +1,6 @@
 # La Cruz rent monitor
 
-Keep the repository private. The daily job starts paused. The included sample uses historical context only. No real submission, password, mailbox or history is bundled.
+The code is public. Daily delivery is enabled by default. Only the scheduled reservation date is stored in plain text. If the encryption key is absent or incorrect, the job sends a snapshot and does not write any listing history. No real submission, password, mailbox or history is bundled.
 
 ## 1. Private Google intake
 
@@ -30,7 +30,7 @@ Use only the existing HooverArbelaez/medellin-rent repository. This is a public 
 ## 3. Preview, deliver and schedule
 
 1. Select Actions → La Cruz rents → Run workflow → main → preview. The preview is emailed privately. An authorized maintainer can also edit la_cruz/trigger.txt on main with the exact commit message Preview La Cruz report. No public report artifact is uploaded. Verify every post against its row and check source status, the estimates and active.csv. Preview sends a message without saving history. Use probe for agency checks without mail. A maintainer can also send a manual run by changing la_cruz/trigger.txt on main with commit message exactly Manual La Cruz report.
-2. After reviewing the sample, select Settings → Secrets and variables → Actions → Variables → New repository variable. Set CRUZ_DAILY_ENABLED to true. The UTC cron is 30 12 * * * (07:30 Bogotá). GitHub may delay or miss starts. There is no end date. Monitor Actions minutes and failed-run notifications.
+2. To re-enable a paused schedule, select Settings → Secrets and variables → Actions → Variables → New repository variable. Set CRUZ_DAILY_ENABLED to true. The UTC cron is 30 12 * * * (07:30 Bogotá). GitHub may delay or miss starts. There is no end date. Monitor Actions minutes and failed-run notifications.
 3. Run workflow → manual. Check your inbox and Spam for La Cruz rent report - YYYY-MM-DD and active.csv. A green run indicates Gmail acceptance only. Confirm receipt. Run preview again and check for zero duplicate changes. Manual deliveries are separate from the daily limit.
 4. Set CRUZ_DAILY_ENABLED to false to pause. Manual runs still work. Disable the workflow from Actions to stop everything. Revoke both keys when retiring the service.
 
