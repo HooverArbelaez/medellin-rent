@@ -1,0 +1,19 @@
+name: La Cruz reachability
+on:
+  push:
+    paths: ['.github/workflows/cruz-probe.yml']
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check published robot policies only
+        run: |
+          for host in www.ciencuadras.com www.fincaraiz.com.co www.metrocuadrado.com www.construcasas.com.co inmobiliariasantillana.co; do
+            curl -sS --max-time 20 -A LaCruzRentResearch -o policy -w "$host HTTP %{http_code}\n" "https://$host/robots.txt" || true
+            if grep -qi '^User-agent:' policy; then echo "robots directives detected"; fi
+            rm -f policy
+          done
