@@ -30,10 +30,11 @@ def make(name, host, key, path, hood, area, rent, body, **kw):
         or not path.rstrip("/").endswith(str(key))
     ):
         return
-    if re.search(r"\b(envigado|itagui|bello|sabaneta|la estrella)\b", norm(hood)):
+    if not kw.get("city") and re.search(r"\b(envigado|itagui|bello|sabaneta|la estrella)\b", norm(hood)):
         return
     if isinstance(area, str) and re.fullmatch(r"\d+\.\d{1,2}", area):
         area = float(area)
     return listing(
         name, str(key), host + path, safe_label(hood), area, rent, body, **kw
     )
+

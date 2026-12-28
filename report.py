@@ -55,13 +55,13 @@ def render(state, events, status, day, ok):
         if not r["flag"] and not r["duplicate"] and not r["miss"] and r["source"] in ok
     ]
     data = io.StringIO()
-    fields = "source id url title neighborhood comuna estrato area rent admin included total per_m2 bedrooms bathrooms parking furnished first_seen last_seen history group flag duplicate miss".split()
+    fields = "source id url title city pool green gym elevator balcony neighborhood comuna estrato area rent admin included total per_m2 bedrooms bathrooms parking furnished first_seen last_seen history group flag duplicate miss".split()
     writer = csv.DictWriter(data, fields, extrasaction="ignore")
     writer.writeheader()
     for r in active:
-        writer.writerow(dict(r, history=json.dumps(r["history"])))
+        writer.writerow(dict(r, city=r.get("city", "Medellín"), history=json.dumps(r["history"])))
     out = [
-        '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font:15px/1.5 Arial;color:#163445;max-width:610px;margin:auto;padding:12px"><h2>Medellín · '
+        '<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="font:15px/1.5 Arial;color:#163445;max-width:610px;margin:auto;padding:12px"><h2>Medellín &amp; South · '
         + day
         + "</h2>"
     ]
@@ -86,7 +86,7 @@ def render(state, events, status, day, ok):
     )
     totals = state.setdefault("totals", {})
     yesterday = totals.get(str(date.fromisoformat(day) - timedelta(days=1)))
-    current = {g: sum(r["group"] == g for r in active) for g in C["groups"]}
+    current = {g: sum(r["group"] == g for r in active) for g in [*C["groups"], "C"]}
     add(f"{len(active)} active · {len(clean)} usable observations<br>")
     if (
         yesterday
@@ -124,94 +124,7 @@ def render(state, events, status, day, ok):
             + " m²</h2>"
             + sample(len(items))
         )
-        for kind, label in [
-            ("baseline", "Baseline"),
-            ("new", "New listings"),
-            ("change", "Price movements"),
-            ("gone", "No longer active"),
-        ]:
-            if kind == "new" and count["baseline"] and not count["new"]:
-                continue
-            lines = []
-            for k, key, old in events:
-                r = rec[key]
-                if kind != k or r["group"] != g:
-                    continue
-                lines.append(
-                    link(r)
-                    + (
-                        " · "
-                        + money(old)
-                        + " → "
-                        + money(r["rent"])
-                        + " ("
-                        + pct(r["rent"], old)
-                        + ")"
-                        if k == "change"
-                        else ""
-                    )
-                    + " "
-                    + r["flag"]
-                    + " "
-                    + escape(r.get("duplicate", ""))
-                )
-            if lines or kind in ("new", "change"):
-                add(
-                    "<h3>"
-                    + label
-                    + "</h3>"
-                    + ("<br>".join(lines) or ("None observed" if ok else "Unavailable"))
-                )
-        cells = defaultdict(list)
-        for r in items:
-            cells[(r["furnished"] or NA, r["neighborhood"] or NA)].append(r)
-        best = []
-        markets = []
-        for (f, h), rs in sorted(cells.items()):
-            q, m, u = quart([r["rent"] for r in rs])
-            unit = median(r["per_m2"] for r in rs)
-            markets.append(
-                '<tr><td style="border-top:1px solid #ccd;padding:5px">'
-                + escape(h)
-                + " · "
-                + f
-                + "<br>"
-                + sample(len(rs))
-                + '</td><td style="border-top:1px solid #ccd">'
-                + money(m)
-                + "<br>"
-                + money(q)
-                + " – "
-                + money(u)
-                + "<br>"
-                + money(unit)
-                + "/m²</td></tr>"
-            )
-            if len(rs) > 1 and h != NA:
-                for r in rs:
-                    best.append(
-                        (
-                            r["per_m2"] / unit,
-                            link(r)
-                            + "<br>"
-                            + money(r["per_m2"])
-                            + "/m² vs "
-                            + money(unit)
-                            + " median · "
-                            + pct(r["per_m2"], unit)
-                            + " · "
-                            + sample(len(rs)),
-                        )
-                    )
-        add(
-            "<h3>Best value · up to ten</h3>"
-            + ("<br>".join(s for _, s in sorted(best)[:10]) or "No matched peers.")
-        )
-        add(
-            '<h3>Neighborhood market</h3><table width="100%" style="text-align:left;font-size:14px"><tr><th>Area and furnishing</th><th>Median<br>P25 – P75<br>Median per m²</th></tr>'
-            + "".join(markets)
-            + "</table>"
-        )
+        add(chart(items, {"A": "#22639c", "B": "#087b70"}[g]))
         add("<h3>Median asking rent trends</h3>")
         for f in ["furnished", "unfurnished", NA]:
             prices = [r["rent"] for r in items if (r["furnished"] or NA) == f]
@@ -237,6 +150,10 @@ def render(state, events, status, day, ok):
             else:
                 add("no data")
             add("<br>")
+    south = sorted((r for r in clean if r["group"] == "C"), key=lambda r: r["rent"])
+    add("<h2>Group C · Caldas &amp; nearby cities</h2>All apartment sizes · " + sample(len(south)))
+    add(chart(south, "#97451b"))
+    add(comparison(south))
     if ok:
         daily[day] = today
     home = C["home"]
@@ -245,7 +162,7 @@ def render(state, events, status, day, ok):
         peers = [
             r
             for r in clean
-            if norm(r["neighborhood"]) == norm(home["neighborhood"])
+            if r["group"] != "C" and norm(r["neighborhood"]) == norm(home["neighborhood"])
             and r["furnished"] == home["furnished"]
             and abs(r["area"] / home["area"] - 1) <= 0.25
         ]
@@ -279,3 +196,54 @@ def render(state, events, status, day, ok):
             add("No comparable listings.")
     add("<h2>Source status</h2>" + "<br>".join(map(escape, status)) + "</body></html>")
     return "".join(out), data.getvalue()
+
+
+def chart(rows, color):
+    prices = sorted(r["rent"] for r in rows)
+    if not prices:
+        return "<p>No verified rents available for this group.</p>"
+    # Seven regular bins and an open upper tail for unusually expensive listings.
+    from math import ceil
+    top = prices[ceil(.95 * len(prices)) - 1]
+    step = max(100000, ceil((top - prices[0]) / 600000) * 100000)
+    start = prices[0] // step * step
+    counts = [0] * min(8, int((prices[-1] - start) // step) + 1)
+    for price in prices:
+        counts[min(int((price - start) // step), len(counts) - 1)] += 1
+    cells, labels = [], []
+    for i, n in enumerate(counts):
+        h = max(1, round(124 * n / max(counts))) if n else 0
+        bar = (f'<table align="center" width="76%" cellpadding="0" cellspacing="0">'
+               f'<tr><td height="{h}" bgcolor="{color}" style="font-size:1px;line-height:1px">&nbsp;</td></tr></table>') if n else ""
+        cells.append(f'<td valign="bottom" align="center">{n}<br>{bar}</td>')
+        label = f"{(start + i * step)/1e6:g}"
+        labels.append(f'<td align="center">{label}{"+" if i == len(counts)-1 else ""}</td>')
+    return (f'<p>Median <b>{money(median(prices))} COP</b> · {money(prices[0])} to {money(prices[-1])}</p>'
+            '<small>Listings by monthly rent · millions of COP</small>'
+            '<table width="100%" style="table-layout:fixed;font-size:13px"><tr>'
+            + "".join(cells) + '</tr><tr bgcolor="#edf3f6">' + "".join(labels)
+            + '</tr></table><small>Each band starts at the label and ends before the next. '
+              'The last includes all higher rents.</small>')
+
+
+def comparison(rows):
+    if not rows:
+        return ""
+    out = ["<p>Fincaraíz · first results page per city. A dash means the ad did not confirm the detail. Tap a location to open the ad.</p>"]
+    for city in SOUTH:
+        group = [r for r in rows if r["city"] == city]
+        out.append(f"<h3>{city} · {len(group)}</h3>")
+        if not group:
+            continue
+        out.append('<table width="100%" cellpadding="3" cellspacing="0" style="font-size:12px;text-align:center">'
+                   '<tr bgcolor="#dfe9ef"><th>Area<br>COP/mo</th><th>m²</th><th>Beds</th><th>Baths</th>'
+                   '<th>Park</th><th>Pool</th><th>Green<br>areas</th><th>Gym</th><th>Lift</th><th>Balcony</th></tr>')
+        for i, r in enumerate(group):
+            bg = "f1f5f7" if i % 2 else "ffffff"
+            place = escape(r["neighborhood"] or city)
+            out.append(f'<tr bgcolor="#{bg}"><td align="left"><a href="{escape(r["url"])}">{place}</a><br>{money(r["rent"])}</td>')
+            for k in "area bedrooms bathrooms parking pool green gym elevator balcony".split():
+                out.append("<td>" + (str(r[k]) if r.get(k) is not None else "–") + "</td>")
+            out.append("</tr>")
+        out.append("</table>")
+    return "".join(out)

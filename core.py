@@ -30,15 +30,18 @@ def within(x, limits):
     return x is not None and (a is None or x >= a) and (b is None or x <= b)
 
 
+SOUTH = ("Caldas", "La Estrella", "Sabaneta", "Itagüí", "Envigado")
+
+
 def group(x):
     return next((g for g, r in C["groups"].items() if within(x, r)), None)
 
 
 def select(r):
-    g = group(r["area"])
+    g = "C" if r.get("city") in SOUTH else group(r["area"])
     if (
         not g
-        or C["neighborhoods"]
+        or g != "C" and C["neighborhoods"]
         and norm(r["neighborhood"]) not in map(norm, C["neighborhoods"])
     ):
         return False
@@ -111,7 +114,7 @@ def duplicates(rows):
     for r in sorted(rows, key=lambda x: x["miss"]):
         r["duplicate"] = ""
         exact = r.get("shared_ref") or r["url"]
-        sig = tuple(
+        sig = (r.get("city", "Medellín"),) + tuple(
             norm(int(r[k]) if isinstance(r[k], float) and r[k].is_integer() else r[k])
             for k in ("neighborhood", "area", "bedrooms", "bathrooms", "rent")
         )
@@ -177,5 +180,8 @@ def listing(source, i, url, hood, area, price, body, **extra):
     if match:
         r["comuna"] = int(match[1])
     r.update(extra)
+    if r.get("city"):
+        r["title"] = r["title"].replace("Medellín", r["city"])
     if select(r):
         return r
+

@@ -50,6 +50,9 @@ sources = [
 ]
 
 
+all_sources = sources + fincaraiz.south
+
+
 def fetch(m):
     rows = []
     try:
@@ -63,7 +66,7 @@ def process(state, batches, day):
     events = []
     status = []
     ok = []
-    for m, (rows, error) in zip(sources, batches):
+    for m, (rows, error) in zip(all_sources, batches):
         if error:
             note = "ALERT incomplete · " + error + " · history frozen"
         else:
@@ -106,13 +109,15 @@ def main():
         return
     with ThreadPoolExecutor(6) as pool:
         batches = list(pool.map(fetch, sources))
+        # Keep requests to the same portal sequential.
+        batches.extend(fetch(m) for m in fincaraiz.south)
         html, csv, ok = process(state, batches, day)
     if mode == "probe":
         import copy
 
         baseline = copy.deepcopy(state)
         records = baseline.get("records", {})
-        for m, (rows, error) in zip(sources, batches):
+        for m, (rows, error) in zip(all_sources, batches):
             if m.name in ok:
                 events, _ = update(
                     baseline, m.name, rows, day, sampled=getattr(m, "sampled", False)
@@ -142,9 +147,10 @@ def main():
             state["reserved"] = day
         Path("pending.json").write_text(json.dumps(state, ensure_ascii=False, indent=1))
         Path("day.txt").write_text(day)
-    elif mode == "probe" and len(ok) != len(sources):
+    elif mode == "probe" and len(ok) != len(all_sources):
         sys.exit("Check source alerts")
 
 
 if __name__ == "__main__":
     main()
+

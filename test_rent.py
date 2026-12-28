@@ -107,7 +107,7 @@ class Rent(TestCase):
                 Path("day.txt").unlink()
                 run.main()
                 self.assertFalse(Path("day.txt").exists())
-                self.assertEqual(fetch.call_count, len(run.sources))
+                self.assertEqual(fetch.call_count, len(run.all_sources))
         finally:
             os.chdir(cwd)
 
@@ -185,7 +185,7 @@ class Rent(TestCase):
 
     def test_agencies(self):
         self.assertEqual(len(run.sources), len({s.host for s in run.sources}))
-        self.assertEqual(len(run.sources), len({s.name for s in run.sources}))
+        self.assertEqual(len(run.all_sources), len({s.name for s in run.all_sources}))
         self.assertTrue(all(s.host.startswith("https://") for s in run.sources))
 
     def test_home_redirect(self):
@@ -230,3 +230,4 @@ class Rent(TestCase):
         self.assertIsNone(prop("/apartamento/123", "Envigado"))
         self.assertIsNone(prop("//external.org/123"))
         self.assertIsNone(prop("/apartamento/123?phone=0"))
+
