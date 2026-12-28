@@ -76,6 +76,15 @@ def deliver(day, body, csv):
     msg.add_attachment(
         csv.encode("utf-8-sig"), maintype="text", subtype="csv", filename="active.csv"
     )
+    if len(msg["To"].addresses)!=1: raise ValueError("One recipient required")
+    if not os.getenv("GMAIL_APP_PASSWORD"):
+        sys.path.append(str(Path(__file__).resolve().parent.parent))
+        from gmail_api import Gmail
+        auth = {k:os.environ["GMAIL_"+k.upper()].strip() for k in ("client_id","client_secret","refresh_token")}
+        client=Gmail(json.dumps(auth))
+        client.send_message(msg,[msg["To"].addresses[0].addr_spec])
+        client.close()
+        return
     for i in range(3):
         submitting = False
         try:
@@ -108,12 +117,14 @@ def run(mode):
     if mode == "scheduled" and state.get("reserved") == day:
         print("Already reserved today")
         return
-    if mode != "preview" and not all(
+    if (mode != "preview" or os.getenv("GITHUB_ACTIONS")) and not all(
         os.getenv(k)
-        for k in ("GMAIL_USER", "GMAIL_APP_PASSWORD", cfg["recipient_secret"])
+        for k in ("GMAIL_USER", cfg["recipient_secret"])
     ):
         raise RuntimeError("mail settings")
     if mode!="preview":cipher()
+    if os.getenv("GITHUB_ACTIONS") and not os.getenv("GMAIL_APP_PASSWORD") and not all(os.getenv("GMAIL_"+k) for k in ("CLIENT_ID","CLIENT_SECRET","REFRESH_TOKEN")):
+        raise RuntimeError("Missing Gmail settings")
     body, csv = collect(state, today, [form, *agencies])
     if mode == "preview" and not os.getenv("GITHUB_ACTIONS"):
         Path("preview.txt").write_text(body)
@@ -121,6 +132,8 @@ def run(mode):
         return
     if mode == "scheduled":
         state["reserved"] = day
+    if mode=="preview":
+        body="Test preview · no history changes.\n"+body
     if mode!="preview":persist(state)
     deliver(day, body, csv)
     print("Gmail accepted report")

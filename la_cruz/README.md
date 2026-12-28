@@ -14,13 +14,13 @@ Keep the repository private. The daily job starts paused. The included sample us
 
 Use only the existing HooverArbelaez/medellin-rent repository. This is a public repository. Only trusted maintainers should have write access. Never put personal details, raw responses, email addresses, keys or property settings in files, logs, issues or pull requests. Public workflows may be disabled after 60 days without repository activity. Check Actions after a long pause. The older citywide workflow is separate.
 
-3. In the sending Gmail account enable [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification), then create [an app password](https://myaccount.google.com/apppasswords) named La Cruz. If unavailable, check account restrictions. Never use your normal Google password.
-4. In the repository open Settings → Secrets and variables → Actions → Secrets → New repository secret. Repeat for each row.
+1. Existing send-only Gmail OAuth secrets are reused if no app password is supplied. To switch to SMTP, in the sending Gmail account enable [2-Step Verification](https://myaccount.google.com/signinoptions/two-step-verification), then create [an app password](https://myaccount.google.com/apppasswords) named La Cruz. If unavailable, check account restrictions. Never use your normal Google password.
+2. In the repository open Settings → Secrets and variables → Actions → Secrets → New repository secret. Repeat for each row.
 
 | Secret | Value |
 | --- | --- |
 | GMAIL_USER | Sending Gmail address |
-| GMAIL_APP_PASSWORD | Generated app password |
+| GMAIL_APP_PASSWORD | Optional when the existing Gmail OAuth client and refresh token work |
 | REPORT_TO | Private destination address |
 | SHEETS_KEY | Entire service account JSON including braces |
 | SHEET_ID | Spreadsheet URL segment after /d/ and before /edit |
@@ -29,9 +29,9 @@ Use only the existing HooverArbelaez/medellin-rent repository. This is a public 
 
 ## 3. Preview, deliver and schedule
 
-1. Select Actions → La Cruz rents → Run workflow → main → preview. The preview is emailed privately. No public report artifact is uploaded. Verify every post against its row and check source status, the estimates and active.csv. Preview sends a message without saving history. Use probe for agency checks without mail. A maintainer can also send a manual run by changing la_cruz/trigger.txt on main with commit message exactly Manual La Cruz report.
+1. Select Actions → La Cruz rents → Run workflow → main → preview. The preview is emailed privately. An authorized maintainer can also edit la_cruz/trigger.txt on main with the exact commit message Preview La Cruz report. No public report artifact is uploaded. Verify every post against its row and check source status, the estimates and active.csv. Preview sends a message without saving history. Use probe for agency checks without mail. A maintainer can also send a manual run by changing la_cruz/trigger.txt on main with commit message exactly Manual La Cruz report.
 2. After reviewing the sample, select Settings → Secrets and variables → Actions → Variables → New repository variable. Set CRUZ_DAILY_ENABLED to true. The UTC cron is 30 12 * * * (07:30 Bogotá). GitHub may delay or miss starts. There is no end date. Monitor Actions minutes and failed-run notifications.
-3. Run workflow → manual. Check your inbox and Spam for La Cruz rent report - YYYY-MM-DD and active.csv. A green run indicates SMTP acceptance only. Confirm receipt. Run preview again and check for zero duplicate changes. Manual deliveries are separate from the daily limit.
+3. Run workflow → manual. Check your inbox and Spam for La Cruz rent report - YYYY-MM-DD and active.csv. A green run indicates Gmail acceptance only. Confirm receipt. Run preview again and check for zero duplicate changes. Manual deliveries are separate from the daily limit.
 4. Set CRUZ_DAILY_ENABLED to false to pause. Manual runs still work. Disable the workflow from Actions to stop everything. Revoke both keys when retiring the service.
 
 ## Changes and methods

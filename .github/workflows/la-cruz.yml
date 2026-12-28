@@ -35,8 +35,11 @@ jobs:
       - run: python -m unittest -v
       - name: Check setup without disclosing values
         env:
-          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'manual') || 'scheduled' }}
+          MODE: ${{ inputs.mode || (github.event.head_commit.message == 'Preview La Cruz report' && 'preview') || (github.event_name == 'push' && 'manual') || 'scheduled' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
           SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
@@ -46,17 +49,20 @@ jobs:
         run: |
           python - <<'PYTHON'
           import os
-          names=['GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','SHEET_ID','SHEETS_KEY','CRUZ_PROPERTIES']
+          names=['GMAIL_CLIENT_ID','GMAIL_CLIENT_SECRET','GMAIL_REFRESH_TOKEN','GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','SHEET_ID','SHEETS_KEY','CRUZ_PROPERTIES']
           print('Missing settings', [n for n in names if not os.getenv(n)])
           PYTHON
       - if: github.event_name == 'push' || inputs.mode == 'probe'
         run: python probe.py
-      - if: inputs.mode == 'probe' || (github.event_name == 'push' && github.event.head_commit.message != 'Manual La Cruz report')
+      - if: inputs.mode == 'probe' || (github.event_name == 'push' && github.event.head_commit.message != 'Manual La Cruz report' && github.event.head_commit.message != 'Preview La Cruz report')
         run: python check_agencies.py
-      - if: (github.event_name != 'push' || github.event.head_commit.message == 'Manual La Cruz report') && inputs.mode != 'probe'
+      - if: (github.event_name != 'push' || github.event.head_commit.message == 'Manual La Cruz report' || github.event.head_commit.message == 'Preview La Cruz report') && inputs.mode != 'probe'
         env:
-          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'manual') || 'scheduled' }}
+          MODE: ${{ inputs.mode || (github.event.head_commit.message == 'Preview La Cruz report' && 'preview') || (github.event_name == 'push' && 'manual') || 'scheduled' }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPORT_TO: ${{ secrets.REPORT_TO }}
           SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
