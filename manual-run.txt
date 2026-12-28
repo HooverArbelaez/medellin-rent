@@ -1,1 +1,1 @@
-Cloud delivery with Gmail OAuth · 2026-12-28
+Gmail OAuth delivery test after repository secret setup · 2026-12-28
