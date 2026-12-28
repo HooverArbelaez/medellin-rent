@@ -29,3 +29,16 @@ class GmailTests(TestCase):
         with self.assertRaises(SystemExit):
             Gmail(fixture)
         self.assertEqual(post.call_count, 1)
+
+    @mock.patch.dict("os.environ", {"GMAIL_CLIENT_ID": "example",
+                                    "GMAIL_CLIENT_SECRET": "mock",
+                                    "GMAIL_REFRESH_TOKEN": "mock"}, clear=True)
+    def test_cloud_secrets(self):
+        from send import cloud_oauth
+        self.assertEqual(json.loads(cloud_oauth()), json.loads(fixture))
+
+    @mock.patch.dict("os.environ", {"GMAIL_CLIENT_ID": "example"}, clear=True)
+    def test_incomplete_oauth_stops(self):
+        from send import cloud_oauth
+        with self.assertRaises(SystemExit):
+            cloud_oauth()

@@ -36,6 +36,7 @@ jobs:
           git config user.name "Rent reporter"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - run: python run.py "$MODE"
+        if: github.event_name != 'push' || startsWith(github.event.head_commit.message, '[tests only]') == false
         env:
           HOME_PROFILE: ${{ secrets.HOME_PROFILE }}
           MODE: ${{ github.event_name == 'schedule' && 'schedule' || (github.event_name == 'push' && github.event.head_commit.message == 'Manual rent report' && 'manual') || inputs.mode || 'probe' }}
@@ -44,5 +45,7 @@ jobs:
         env:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_OAUTH_JSON: ${{ secrets.GMAIL_OAUTH_JSON }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}

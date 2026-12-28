@@ -16,7 +16,7 @@ class Gmail:
             if not all(fields.values()):
                 raise ValueError()
         except (ValueError, KeyError, TypeError):
-            raise SystemExit("Check GMAIL_OAUTH_JSON in Actions secrets.") from None
+            raise SystemExit("Check Gmail OAuth secrets.") from None
         for i in range(3):
             try:
                 r = requests.post("https://oauth2.googleapis.com/token",
@@ -29,7 +29,7 @@ class Gmail:
                     self.token = result["access_token"]
                     return
                 if r.status_code not in (429, 500, 502, 503, 504):
-                    raise SystemExit("Gmail authorization failed. Renew GMAIL_OAUTH_JSON.")
+                    raise SystemExit("Gmail authorization failed. Check the web client and renew GMAIL_REFRESH_TOKEN.")
             except (requests.Timeout, requests.ConnectionError):
                 pass
             if i < 2:

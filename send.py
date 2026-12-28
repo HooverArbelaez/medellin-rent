@@ -6,6 +6,18 @@ from core import C
 from gmail_api import Gmail
 
 
+def cloud_oauth():
+    config = {
+        key: os.getenv("GMAIL_" + key.upper(), "").strip()
+        for key in ("client_id", "client_secret", "refresh_token")
+    }
+    if not any(config.values()):
+        return None
+    if not all(config.values()):
+        raise SystemExit("Set GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN.")
+    return json.dumps(config)
+
+
 def deliver():
     day = Path("day.txt").read_text()
     user = os.environ[C["sender"]].strip()
@@ -15,7 +27,7 @@ def deliver():
         for a in os.environ[key].split(",")
         if a.strip()
     ]
-    oauth = os.getenv("GMAIL_OAUTH_JSON", "").strip()
+    oauth = cloud_oauth()
     pw = os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
     if not user or not (oauth or pw) or not recipients:
         raise SystemExit("Set sender, recipient and Gmail credentials in Actions secrets.")
