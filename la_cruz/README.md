@@ -43,6 +43,6 @@ Structured observations and fingerprints are encrypted before writing history.en
 
 ## Facebook search
 
-The report includes manual links for La Cruz. For daily discovery of publicly indexed posts, add CRUZ_BRAVE_SEARCH_KEY under Settings → Secrets and variables → Actions → New repository secret. Review https://api-dashboard.search.brave.com/documentation/pricing before enabling. Remove the key to pause. Each delivery or preview makes 11 normal index searches, plus up to one retry per query on temporary failures. Probe mode does not use the key.
+The report includes manual links for La Cruz. For daily discovery of publicly indexed posts, add CRUZ_BRAVE_SEARCH_KEY under Settings → Secrets and variables → Actions → New repository secret. Review https://api-dashboard.search.brave.com/documentation/pricing before enabling. Remove the key to pause. Each delivery or preview makes 22 normal index searches, plus up to one retry per query on temporary failures. Probe mode does not use the key.
 
-Only neighborhood search terms go to Brave. The job never signs in or requests Facebook pages. Coverage depends on indexing, with a one-month freshness filter. Unverified links appear only in the email, may repeat across days and never affect estimates. No raw search text enters history, logs or the CSV.
+Ordinary public timeline and group posts can qualify without a category or listed price. Only neighborhood and rental search terms go to Brave. The job never signs in or requests Facebook pages. Coverage depends on indexing, with a one-month freshness filter. Unverified links appear only in the email, may repeat across days and never affect estimates. No raw search text enters history, logs or the CSV.

@@ -268,7 +268,7 @@ class Tests(unittest.TestCase):
             get.return_value.status_code=200
             get.return_value.json.return_value={"web":{"results":[item,item]}}
             body="\n".join(facebook.summary())
-            self.assertEqual(get.call_count,11)
+            self.assertEqual(get.call_count,22)
             self.assertTrue(all(c.args[0]==facebook.API for c in get.call_args_list))
             self.assertEqual(body.count("/posts/456"),1)
             self.assertNotIn("tracking",body)
@@ -288,3 +288,13 @@ class Tests(unittest.TestCase):
         with patch.dict("os.environ", CRUZ_BRAVE_SEARCH_KEY=""),patch.object(facebook.requests,"get") as get:
             self.assertIn("Marketplace https", "\n".join(facebook.summary()))
             get.assert_not_called()
+
+    def test_ordinary_facebook_posts(self):
+        from sources.facebook import candidate
+        for path in ('ejemplo/posts/pfbid123abc','groups/vecinos/posts/pfbid123abc',
+                     'story.php?id=123&story_fbid=456','groups/123/permalink/456/'):
+            hit=candidate(dict(url='https://www.facebook.com/'+path,description='Se alquila en La Cruz Manrique. Info por interno.'))
+            self.assertEqual(hit[0],'La Cruz')
+            self.assertNotIn('?',hit[1])
+        for text in ['Busco arriendo en La Cruz Manrique','Se arrienda en Santa Cruz Medellín','Se alquila en barrio Oriente Medellín']:
+            self.assertIsNone(candidate(dict(url='https://www.facebook.com/ejemplo/posts/123',description=text)))
