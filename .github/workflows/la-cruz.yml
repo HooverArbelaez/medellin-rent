@@ -1,0 +1,66 @@
+name: La Cruz rents
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/la-cruz.yml','la_cruz/trigger.txt']
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [preview, manual, probe]
+        default: preview
+  schedule:
+    - cron: '30 12 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: la-cruz-report
+  cancel-in-progress: false
+jobs:
+  rent:
+    if: github.repository == 'HooverArbelaez/medellin-rent' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.CRUZ_DAILY_ENABLED == 'true')
+    defaults:
+      run:
+        working-directory: la_cruz
+    runs-on: ubuntu-latest
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r requirements.txt
+      - run: python -m unittest -v
+      - name: Check setup without disclosing values
+        env:
+          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'manual') || 'scheduled' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
+          CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
+          CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: |
+          python - <<'PYTHON'
+          import os
+          names=['GMAIL_USER','GMAIL_APP_PASSWORD','REPORT_TO','CRUZ_HISTORY_KEY','SHEET_ID','SHEETS_KEY','CRUZ_PROPERTIES']
+          print('Missing settings', [n for n in names if not os.getenv(n)])
+          PYTHON
+      - if: github.event_name == 'push' || inputs.mode == 'probe'
+        run: python probe.py
+      - if: inputs.mode == 'probe' || (github.event_name == 'push' && github.event.head_commit.message != 'Manual La Cruz report')
+        run: python check_agencies.py
+      - if: (github.event_name != 'push' || github.event.head_commit.message == 'Manual La Cruz report') && inputs.mode != 'probe'
+        env:
+          MODE: ${{ inputs.mode || (github.event_name == 'push' && 'manual') || 'scheduled' }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          SHEETS_KEY: ${{ secrets.SHEETS_KEY }}
+          CRUZ_HISTORY_KEY: ${{ secrets.CRUZ_HISTORY_KEY }}
+          CRUZ_PROPERTIES: ${{ secrets.CRUZ_PROPERTIES }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+        run: python run.py "$MODE"

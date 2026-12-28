@@ -1,0 +1,239 @@
+import unittest, json
+from unittest.mock import patch
+from datetime import date, timedelta, datetime
+from zoneinfo import ZoneInfo
+from parse import cfg, areas, rent, extract
+from monitor import update, report, group, peers, form
+from run import collect, run
+from sources import construcasas
+
+D = date(2026, 12, 26)
+
+
+def post(
+    i=2,
+    text="Casa en arriendo La Cruz $650.000 sin amoblar, 2 alcobas 1 baño, 55 m²",
+    **kw
+):
+    return dict(Texto=text, Fuente="Aviso", Fecha=str(D), row=i, added=str(D), **kw)
+
+
+class Tests(unittest.TestCase):
+    def test_price(self):
+        for v in ["650", "650 mil", "$650.000", "650,000"]:
+            self.assertEqual(rent("arriendo " + v), 650000)
+        for v in [
+            "650",
+            "mide 650 metros",
+            "arriendo depósito 650 mil",
+            "arriendo $650.000 o $850.000",
+            "tel 3101234567",
+        ]:
+            self.assertIsNone(rent(v))
+
+    def test_details(self):
+        r = extract(
+            post(
+                text="Se arrienda apartamento La Cruz segundo piso canon 650 mil, sin puertas en habitaciones y baño, servicios independientes, servicios incluidos, cocina y sala en un solo espacio, balcón, patio, zona de ropas, depósito 100 mil, administración 50.000"
+            )
+        )
+        self.assertEqual(
+            [
+                r[k]
+                for k in [
+                    "floor",
+                    "rent",
+                    "bedroom_doors",
+                    "bathroom_door",
+                    "utilities",
+                    "included",
+                    "layout",
+                    "balcony",
+                    "patio",
+                    "laundry",
+                    "deposit",
+                    "administration",
+                ]
+            ],
+            [
+                2,
+                650000,
+                False,
+                False,
+                "independent",
+                True,
+                "combined",
+                True,
+                True,
+                True,
+                100000,
+                50000,
+            ],
+        )
+
+    def test_area(self):
+        for i, g in enumerate(cfg["areas"], 1):
+            for a in g:
+                self.assertEqual(areas(a), [(a, i)])
+        self.assertTrue(extract(post(Barrio="Santa Inés"))["review"])
+        for s in [
+            "Santa Cruz",
+            "por días",
+            "pieza",
+            "venta",
+            "oficina",
+            "local comercial",
+            "arriendo habitación",
+        ]:
+            self.assertIsNone(extract(post(text="arriendo apartamento " + s)))
+
+    def test_privacy(self):
+        state = {}
+        update(
+            state,
+            form,
+            [
+                post(
+                    text="Casa La Cruz canon 650 mil María Pérez Calle 42 # 30-22 310 123 4567",
+                    Notas="Juan",
+                    Enlace="https://example.org/Juan",
+                    Barrio="La Cruz",
+                )
+            ],
+            D,
+        )
+        for s in ["Calle", "3101234567", "Juan", "Pérez", "María", "30-22"]:
+            self.assertNotIn(s, json.dumps(state, ensure_ascii=False))
+
+    def test_duplicates(self):
+        s = {}
+        a = post()
+        b = post(3)
+        b["Fuente"] = "WhatsApp"
+        update(s, form, [a, b], D)
+        self.assertEqual(len(group(s["listings"], D)), 1)
+        self.assertFalse(group(s["listings"], D + timedelta(days=30)))
+
+    def test_changes(self):
+        s = {}
+        a = post()
+        update(s, form, [a], D)
+        self.assertIn("Baseline", report(s, D, [], [])[0])
+        a["Texto"] = a["Texto"].replace("650", "700")
+        for i in range(2):
+            update(s, form, [a], D)
+            body = report(s, D, [], [])[0]
+            self.assertEqual("650,000 → COP 700,000" in body, not i)
+        self.assertEqual(len(next(iter(s["listings"].values()))["prices"]), 2)
+
+    def test_retire(self):
+        s = {}
+        update(s, construcasas, [post(_agency="Construcasas", _id="123")], D)
+        with patch.object(construcasas, "collect", side_effect=ValueError()):
+            self.assertIn("ERROR", collect(s, D, [construcasas])[0])
+        for i in range(3):
+            update(s, construcasas, [], D)
+            self.assertEqual(len(group(s["listings"], D)), int(i < 2))
+
+    def test_estimates(self):
+        s = {}
+        update(
+            s,
+            form,
+            [
+                post(
+                    i,
+                    text="Casa en arriendo La Cruz sin amoblar 2 alcobas 1 baño 55 m²",
+                    Canon=600000 + i * 10000,
+                )
+                for i in range(2, 5)
+            ],
+            D,
+        )
+        rows = group(s["listings"], D)
+        self.assertEqual(len(peers(rows, "P1", None, D)), 3)
+        self.assertIn("Low confidence", report(s, D, [], [])[0])
+        self.assertIn("prior n=3", report(s, D + timedelta(days=7), [], [])[0])
+        for f, v in [("furnished", True), ("priority", 3), ("included", True)]:
+            tmp = rows[0].copy()
+            tmp[f] = v
+            self.assertFalse(peers([tmp], "P1", None, D))
+
+    def test_daily(self):
+        day = str(datetime.now(ZoneInfo("America/Bogota")).date())
+        with patch("run.history",return_value={"reserved":day}), patch("run.deliver") as send:
+            run("scheduled")
+            send.assert_not_called()
+
+    def test_mail(self):
+        from run import deliver
+
+        with patch.dict(
+            "os.environ",
+            dict(
+                GMAIL_USER="sender@example.org",
+                GMAIL_APP_PASSWORD="dummy",
+                REPORT_TO="receiver@example.org",
+            ),
+        ), patch("run.smtplib.SMTP_SSL") as smtp:
+            deliver(str(D), "No changes", "rent")
+            msg = smtp.return_value.__enter__.return_value.send_message.call_args.args[
+                0
+            ]
+            self.assertEqual(msg["Subject"], "La Cruz rent report - 2026-12-26")
+            self.assertEqual(next(msg.iter_attachments()).get_filename(), "active.csv")
+
+    def test_form_repeat(self):
+        s = {}
+        a = post(text="Se arrienda casa en La Cruz canon 650 mil")
+        b = dict(a, row=3, Fuente="WhatsApp")
+        update(s, form, [a, b], D)
+        self.assertEqual(len(group(s["listings"], D)), 1)
+
+    def test_spanish(self):
+        r = extract(
+            post(
+                text="Casa arriendo primer piso en La Honda dos alcobas un baño cocina separada en baldosa $650.000"
+            )
+        )
+        self.assertEqual(
+            [r[k] for k in ["bedrooms", "bathrooms", "floor", "layout", "finish"]],
+            [2, 1, 1, "separate", "tile"],
+        )
+        self.assertIsNone(extract(post(Barrio="Santa Cruz")))
+
+    def test_three_posts_two_runs(self):
+        rows = [
+            post(2),
+            post(3, text="Arriendo apartamento La Honda piso 2 $780.000 con balcón"),
+            post(4, text="Arriendo apartaestudio Santa Inés $850.000 sin balcón"),
+        ]
+        state = {}
+        with patch.object(form, "collect", return_value=rows):
+            first, csv = collect(state, D, [form])
+            second, csv2 = collect(state, D, [form])
+        self.assertEqual(csv, csv2)
+        self.assertEqual(len(state["listings"]), 3)
+        self.assertIn("No changes observed", second)
+        self.assertEqual(len(csv.splitlines()), 4)
+
+    def test_suspicious(self):
+        self.assertTrue(
+            extract(post(text="Casa arriendo La Cruz $9.000.000"))["review"]
+        )
+
+    def test_zero_alert(self):
+        state = {"counts": {"Construcasas": 2}}
+        with patch.object(construcasas, "collect", return_value=[]):
+            self.assertIn("ALERT", collect(state, D, [construcasas])[0])
+    def test_history_encryption(self):
+        import os
+        from run import cipher,history
+        from cryptography.fernet import InvalidToken
+        with patch.dict(os.environ,CRUZ_HISTORY_KEY=os.urandom(32).hex()):
+            x=cipher().encrypt(b'{"test":"private data"}')
+            self.assertNotIn(b'private data',x)
+            with patch("run.Path.exists",return_value=True),patch("run.Path.read_bytes",return_value=x):
+                self.assertEqual(history(),{'test':'private data'})
+            with patch.dict(os.environ,CRUZ_HISTORY_KEY=os.urandom(32).hex()):
+                self.assertRaises(InvalidToken,cipher().decrypt,x)

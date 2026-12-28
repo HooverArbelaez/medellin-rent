@@ -1,0 +1,47 @@
+{
+  "areas": [
+    [
+      "La Cruz"
+    ],
+    [
+      "La Honda",
+      "Bello Oriente",
+      "Versalles No. 2",
+      "María Cano Carambolas",
+      "San José La Cima No. 1",
+      "San José La Cima No. 2",
+      "Oriente"
+    ],
+    [
+      "Santa Inés",
+      "El Raizal",
+      "Manrique Oriental",
+      "Las Granjas"
+    ]
+  ],
+  "properties": {
+    "P1": {
+      "m2": null,
+      "current": null,
+      "bedrooms": null,
+      "type": "house"
+    },
+    "P2": {
+      "m2": null,
+      "current": null,
+      "bedrooms": null,
+      "type": "apartment"
+    },
+    "P3": {
+      "m2": null,
+      "current": null,
+      "bedrooms": null,
+      "type": "apartment"
+    }
+  },
+  "review_bounds": [
+    150000,
+    4000000
+  ],
+  "recipient_secret": "REPORT_TO"
+}
