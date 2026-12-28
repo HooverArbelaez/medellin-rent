@@ -1,1 +1,1 @@
-Initial cloud delivery test · 2026-12-26
+Cloud delivery with Gmail OAuth · 2026-12-28
